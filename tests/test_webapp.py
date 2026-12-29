@@ -135,21 +135,20 @@ def main() -> int:
 
     try:
         # ─────────────────────────────────────────────────────
-        # Phase 1 — 초기 상태 (모든 가격 0 · verified=false)
+        # Phase 1 — 초기 상태 (공식몰 확인 10종 / 미확인 10종 · 기본 모델 verified=true)
         # ─────────────────────────────────────────────────────
         print("\n■ Phase 1 — 초기 상태")
         ctx, page = new_mobile_page()
         page.goto(base + "/index.html", wait_until="networkidle")
         wait_loaded(page)
 
-        eq("초기 판정 배지 = 가격 입력 전", txt(page, "#verdictBadge"), "가격 입력 전")
-        ok("미검증 배너 표시", not page.eval_on_selector("#unverifiedBanner", "e => e.hidden"))
-        ok("배너 문구 '공식몰 가격 입력 전'", "공식몰 가격 입력 전" in txt(page, "#unverifiedBanner"))
-        ok("배너에 테스트 입력 안내", "테스트 입력" in txt(page, "#unverifiedText"))
-        eq("가격 검증 카운터", txt(page, "#dataStatus"), "가격 검증 0 / 20")
+        eq("초기 판정 배지 = 일시불 유리", txt(page, "#verdictBadge"), "일시불 유리")
+        eq("초기 판정 문장", txt(page, "#verdictLine"), "일시불이 1,074,000원 저렴해요")
+        eq("미검증 배너 숨김(검증완료 모델)", page.eval_on_selector("#unverifiedBanner", "e => e.hidden"), True)
+        eq("가격 검증 카운터", txt(page, "#dataStatus"), "가격 검증 10 / 20")
         eq("기본 모델", page.eval_on_selector("#modelSelect", "e => e.value"), "coway-chp-7211n")
         eq("기본 모델명", txt(page, "#modelName"), "아이콘 정수기 2 (CHP-7211N)")
-        eq("검증 배지", txt(page, "#modelVerified"), "가격 검증 전 · 샘플")
+        eq("검증 배지", txt(page, "#modelVerified"), "가격 검증 완료")
         eq("브랜드 칩 5개", page.locator("#brandChips .chip").count(), 5)
         eq("활성 브랜드 칩 = 코웨이", attr(page, "#brandChips .chip[data-brand='코웨이']", "aria-pressed"), "true")
         eq("기본 약정 5년", attr(page, "#yearsSeg button[data-value='5']", "aria-pressed"), "true")
@@ -160,24 +159,30 @@ def main() -> int:
         eq("샘플 계산 태그 숨김", page.eval_on_selector("#verdictSample", "e => e.hidden"), True)
         eq("양방향 CTA 2개 (모두 링크 입력 전)", page.locator("#ctaStack .cta.is-unlinked").count(), 2)
         ok("CTA 에 '링크 입력 전' 표시", page.locator("#ctaStack .cta-chip").count() == 2)
-        eq("막대 빈 상태 안내", page.locator("#bars .bars-empty").count(), 1)
-        ok("손익분기 '—'", "—" in txt(page, "#beValue"))
+        ok("CTA 1순위 = 일시불(primary)", "cta-primary is-lump" in attr(page, "#ctaStack .cta:first-child", "class"),
+           attr(page, "#ctaStack .cta:first-child", "class"))
+        eq("막대 빈 상태 안내 없음", page.locator("#bars .bars-empty").count(), 0)
+        ok("막대: 일시불 1,260,000원", "1,260,000원" in txt(page, "#bars"), txt(page, "#bars"))
+        ok("막대: 렌탈 2,334,000원", "2,334,000원" in txt(page, "#bars"), txt(page, "#bars"))
+        ok("상세표: 월 렌탈료 38,900원 × 60개월", "38,900원 × 60개월" in txt(page, "#detailTable"), txt(page, "#detailTable"))
+        ok("손익분기 2년 9개월 (33개월)", "2년 9개월 (33개월)" in txt(page, "#beValue"), txt(page, "#beValue"))
         eq("카드 매트릭스 3행", page.locator("#cardMatrixTable tbody tr").count(), 3)
-        ok("카드 매트릭스 값 —", "—" in txt(page, "#cardMatrixTable tbody tr:first-child td:nth-child(3)"))
-        ok("경고 항목 5개 이상", page.locator("#warnList li").count() >= 5, str(page.locator("#warnList li").count()))
+        ok("카드 매트릭스 0원 행 = 2,334,000원", "2,334,000원" in txt(page, "#cardMatrixTable tbody tr:first-child"))
+        ok("카드 매트릭스: 일시불이 더 저렴 표시", "일시불" in txt(page, "#cardMatrixTable tbody tr:first-child") and "저렴" in txt(page, "#cardMatrixTable tbody tr:first-child"))
+        ok("경고 항목 3개 이상", page.locator("#warnList li").count() >= 3, str(page.locator("#warnList li").count()))
         ok("경고에 '중도해지 위약금'", "중도해지 위약금" in txt(page, "#warnList"))
         ok("경고에 '전월 실적·카드 연회비'", "전월 실적·카드 연회비" in txt(page, "#warnList"))
-        ok("경고에 '공식몰 가격 검증 전'", "공식몰 가격 검증 전" in txt(page, "#warnList"))
+        ok("검증완료 모델은 '공식몰 가격 검증 전' 경고 없음", "공식몰 가격 검증 전" not in txt(page, "#warnList"))
         ok("390px 가로 넘침 없음(초기)", no_horizontal_overflow(page))
         ok("카드 내부 가로 넘침 없음(초기)", no_card_overflow(page))
         page.screenshot(path=str(PREVIEW_DIR / "webapp_mobile_390_initial.png"), full_page=True)
 
         # ─────────────────────────────────────────────────────
-        # Phase 2 — 테스트 입력으로 임시 가격 계산
+        # Phase 2 — 테스트 입력으로 임시 가격 계산 (기본 모델 = 검증완료 코웨이)
         # ─────────────────────────────────────────────────────
         print("■ Phase 2 — 테스트 입력 & 상호작용")
-        page.click("#openTestInput")
-        ok("'테스트 가격 입력해 보기' → details 열림", page.eval_on_selector("#testInputDetails", "e => e.open"))
+        page.click("#testInputDetails summary")
+        ok("'🧪 테스트 입력' 펼침", page.eval_on_selector("#testInputDetails", "e => e.open"))
         ok("월 렌탈료 라벨에 조건 표시", "5년 방문관리" in txt(page, "#tFeeLabel"))
 
         page.fill("#tLump", "890000")
@@ -192,7 +197,7 @@ def main() -> int:
         eq("판정 문장", txt(page, "#verdictLine"), "일시불이 510,000원 저렴해요")
         ok("판정 카드 클래스 is-lump", "is-lump" in attr(page, "#verdictCard", "class"))
         eq("샘플 계산 태그 표시", page.eval_on_selector("#verdictSample", "e => e.hidden"), False)
-        ok("배너가 테스트 입력 안내로 변경", "테스트 입력값" in txt(page, "#unverifiedText"))
+        ok("검증완료 모델은 테스트 입력 중에도 배너 숨김", page.eval_on_selector("#unverifiedBanner", "e => e.hidden"))
         ok("손익분기 39개월 (3년 3개월)", "3년 3개월 (39개월)" in txt(page, "#beValue"), txt(page, "#beValue"))
         ok("CTA 1순위 = 일시불(primary)", "cta-primary is-lump" in attr(page, "#ctaStack .cta:first-child", "class"))
         ok("CTA 2순위 = 렌탈(secondary)", "cta-secondary is-rental" in attr(page, "#ctaStack .cta:nth-child(2)", "class"))
@@ -279,23 +284,39 @@ def main() -> int:
         page.wait_for_selector("#toast:not([hidden])")
         ok("링크 미입력 토스트", "제휴 링크가 아직 입력되지 않았습니다" in txt(page, "#toast"), txt(page, "#toast"))
 
-        # 2-g. 약정기간 3년으로 변경 → 해당 조건 월 렌탈료 테스트값 초기화 + 0원 경고
+        # 2-g. 약정기간 3년으로 변경 → 해당 조건 월 렌탈료 테스트값 초기화 → 공식 3년 방문 렌탈료(38,900원) 적용
         click_seg(page, "yearsSeg", "3")
         eq("3년: 약정 버튼 활성", attr(page, "#yearsSeg button[data-value='3']", "aria-pressed"), "true")
         eq("3년: 월 렌탈료 테스트값 초기화", page.eval_on_selector("#tFee", "e => e.value"), "")
         ok("3년: 라벨 갱신", "3년 방문관리" in txt(page, "#tFeeLabel"), txt(page, "#tFeeLabel"))
-        ok("3년: 0원 항목 경고 표시", "3년 방문관리 월 렌탈료가 0원" in txt(page, "#warnList"), txt(page, "#warnList"))
+        ok("3년: 공식 렌탈료 적용(41,900원 × 36개월)", "41,900원 × 36개월" in txt(page, "#detailTable"), txt(page, "#detailTable"))
+        ok("3년: 0원 항목 경고 없음", "0원으로 입력된 항목" not in txt(page, "#warnList"), txt(page, "#warnList"))
         ok("3년: 일시불 총액 1,310,000원 (890,000+140,000×3)", "1,310,000원" in txt(page, "#detailTable"))
-        ok("3년: 손익분기 없음 또는 계산값 표시", txt(page, "#beValue") != "—")
+        eq("3년: 판정 = 렌탈 유리 (공식 3년 방문 41,900원)", txt(page, "#verdictBadge"), "렌탈 유리")
+        eq("3년: 판정 문장", txt(page, "#verdictLine"), "렌탈이 381,600원 저렴해요")
+        ok("3년: 손익분기 4년 4개월 (52개월)", "4년 4개월 (52개월)" in txt(page, "#beValue"), txt(page, "#beValue"))
 
-        # 2-h. 브랜드 칩 '쿠쿠' → 첫 모델 선택 + 테스트 입력 초기화
+        # 2-h. 브랜드 칩 '쿠쿠' → 첫 모델 선택 + 테스트 입력 초기화(공식몰 확인 데이터로 계산)
         page.click("#brandChips .chip[data-brand='쿠쿠']")
         eq("쿠쿠 칩 → 첫 쿠쿠 모델", page.eval_on_selector("#modelSelect", "e => e.value"), "cuckoo-cp-abs100g")
         eq("쿠쿠 모델명", txt(page, "#modelName"), "인스퓨어 스팀 100 끓인물 (CP-ABS100G)")
         eq("쿠쿠 칩 활성", attr(page, "#brandChips .chip[data-brand='쿠쿠']", "aria-pressed"), "true")
         eq("모델 변경 시 테스트 입력 초기화", page.eval_on_selector("#tLump", "e => e.value"), "")
-        eq("테스트 입력 초기화 후 배지 = 가격 입력 전", txt(page, "#verdictBadge"), "가격 입력 전")
-        ok("배너 기본 문구 복귀", "아직 공식몰에서 확인한 가격이 입력되지 않아" in txt(page, "#unverifiedText"))
+        eq("테스트 입력 초기화 후 = 공식 데이터로 계산(렌탈 유리)", txt(page, "#verdictBadge"), "렌탈 유리")
+        eq("쿠쿠 공식 데이터 판정 문장", txt(page, "#verdictLine"), "렌탈이 481,600원 저렴해요")
+        eq("쿠쿠 모델 검증 배지", txt(page, "#modelVerified"), "가격 검증 완료")
+        eq("검증완료 모델은 미검증 배너 숨김", page.eval_on_selector("#unverifiedBanner", "e => e.hidden"), True)
+
+        # 2-i. 미확인 모델(LG) 선택 → 미검증 배너·'가격 입력 전'·테스트 입력 버튼
+        page.click("#brandChips .chip[data-brand='LG 퓨리케어']")
+        eq("LG 칩 → 첫 LG 모델", page.eval_on_selector("#modelSelect", "e => e.value"), "lg-wd507aw")
+        eq("미확인 모델 배지 = 가격 입력 전", txt(page, "#verdictBadge"), "가격 입력 전")
+        ok("미확인 모델 배너 표시", not page.eval_on_selector("#unverifiedBanner", "e => e.hidden"))
+        ok("배너 기본 문구", "아직 공식몰에서 확인한 가격이 입력되지 않아" in txt(page, "#unverifiedText"))
+        eq("가격 검증 카운터 유지", txt(page, "#dataStatus"), "가격 검증 10 / 20")
+        eq("미확인 모델은 빈 막대 안내", page.locator("#bars .bars-empty").count(), 1)
+        page.click("#openTestInput")
+        ok("'테스트 가격 입력해 보기' → details 열림", page.eval_on_selector("#testInputDetails", "e => e.open"))
         ctx.close()
 
         # ─────────────────────────────────────────────────────

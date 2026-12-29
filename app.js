@@ -863,19 +863,17 @@
       ));
     }
 
-    // 가격 검증 / 샘플
-    if (base.verified !== true) {
-      if (overrideOn) {
-        list.appendChild(warnItem(
-          '샘플 계산 (테스트 입력값)',
-          '지금 금액은 화면에서 직접 입력한 임시 가격으로 계산한 결과입니다. 실제 계약 전 반드시 공식몰·상담에서 가격을 확인하고, rental_models.json에 반영해 주세요. (입력값은 저장·전송되지 않습니다.)'
-        ));
-      } else {
-        list.appendChild(warnItem(
-          '공식몰 가격 검증 전',
-          '이 모델은 아직 공식몰에서 확인한 가격이 rental_models.json에 입력되지 않았습니다(0원). 테스트 입력으로 미리 계산해 보거나, CSV에 실제 가격을 채워 반영해 주세요.'
-        ));
-      }
+    // 가격 검증 / 샘플 (테스트 입력을 쓰는 중이면 검증 여부와 무관하게 샘플 경고)
+    if (overrideOn) {
+      list.appendChild(warnItem(
+        '샘플 계산 (테스트 입력값)',
+        '지금 금액은 화면에서 직접 입력한 임시 가격으로 계산한 결과입니다. 실제 계약 전 반드시 공식몰·상담에서 가격을 확인하고, rental_models.json에 반영해 주세요. (입력값은 저장·전송되지 않습니다.)'
+      ));
+    } else if (base.verified !== true) {
+      list.appendChild(warnItem(
+        '공식몰 가격 검증 전',
+        '이 모델은 아직 공식몰에서 확인한 가격이 rental_models.json에 입력되지 않았습니다(0원). 테스트 입력으로 미리 계산해 보거나, CSV에 실제 가격을 채워 반영해 주세요.'
+      ));
     }
     if (!incomplete) {
       var zeros = [];

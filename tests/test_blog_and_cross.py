@@ -3,7 +3,7 @@
 
   1) blog_precalc_and_card.py 의 calc_comparison() 단위 테스트 (JS 와 같은 기대값)
   2) JS ↔ Python 교차검증 — tests/cases.json 26개 케이스를 calc.js(Node)와 비교 (완전 일치)
-  3) rental_models.json 초기 데이터 검증 (20개 · 5브랜드×4 · 전부 0원 · verified=false · 검증필요)
+  3) rental_models.json 실제 데이터 검증 (20개 · 5브랜드×4 · 공식몰 확인 10종 verified=true / 미확인 10종 0원)
   4) rental_models_template.csv ↔ JSON 왕복 + sync_csv_to_json.py 검증(값 반영·오류 처리)
   5) blog_precalc_and_card.py CLI 로 4가지 템플릿(A/B/C/D) 실행
      → post_payload.json 구조 · 최상단 표시광고 고지 · 링크 1개 · 선계산 일치 · PNG 정상 생성
@@ -225,10 +225,23 @@ def test_cross_check(node_bin: str):
 
 
 # ──────────────────────────────────────────────────────────────
-# 3) rental_models.json 초기 데이터 검증
+# 3) rental_models.json 실제 데이터 검증
+#    (제조사 공식몰·고객센터 제품정보에서 확인한 10종 verified=true / 미확인 10종 0원)
 # ──────────────────────────────────────────────────────────────
+VERIFIED_IDS = {
+    "coway-chp-7211n", "coway-cp-7211n", "coway-chpi-7400n", "lg-wu923as",
+    "cuckoo-cp-abs100g", "cuckoo-cp-ahs100h", "cuckoo-cp-ts100s", "cuckoo-cp-ss011w",
+    "chungho-wi-60c9560m", "chungho-chp-5351d",
+}
+UNVERIFIED_IDS = {
+    "coway-chp-8300r", "lg-wd507aw", "lg-wd505as", "lg-wd721aw",
+    "skm-wpu-jac104s", "skm-wpu-iac405s", "skm-wpu-a1100c", "skm-wpu-i220c",
+    "chungho-wp-20c9560n", "chungho-chp-5341d",
+}
+
+
 def test_real_data():
-    section("3) rental_models.json 초기 데이터 검증")
+    section("3) rental_models.json 실제 데이터 검증")
     data = json.loads(MODELS_PATH.read_text(encoding="utf-8"))
     eq("schema_version", data.get("schema_version"), "1.0")
     models = data.get("models", [])
@@ -239,17 +252,23 @@ def test_real_data():
     eq("브랜드 구성", brands, {"코웨이": 4, "LG 퓨리케어": 4, "SK매직": 4, "쿠쿠": 4, "청호나이스": 4})
     eq("id 중복 없음", len({m["id"] for m in models}), 20)
 
+    verified_ids = {m["id"] for m in models if m["verified"] is True}
+    eq("verified=true 모델 10종", verified_ids, VERIFIED_IDS)
+    eq("verified=false 모델 10종", {m["id"] for m in models} - verified_ids, UNVERIFIED_IDS)
+    eq("verified 카운터", sum(1 for m in models if m["verified"] is True), 10)
+
     required = ["id", "category", "brand", "model_name", "type", "verified", "price_note",
                 "lump_sum_price", "annual_filter_cost", "rental", "affiliate_cards", "links", "unique_tip"]
     for m in models:
         missing = [k for k in required if k not in m]
         ok(f"{m['id']} 필수 필드", not missing, str(missing))
         eq(f"{m['id']} category", m["category"], "water_purifier")
-        eq(f"{m['id']} verified false", m["verified"], False)
-        eq(f"{m['id']} price_note", m["price_note"], "검증필요")
-        eq(f"{m['id']} 가격 0", [m["lump_sum_price"], m["annual_filter_cost"]], [0, 0])
         for y in ("3y", "5y", "6y"):
-            eq(f"{m['id']} rental {y}", m["rental"].get(y), {"self": 0, "visit": 0})
+            row = m["rental"].get(y)
+            ok(f"{m['id']} rental {y} 구조",
+               isinstance(row, dict) and set(row.keys()) == {"self", "visit"}
+               and all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in row.values()),
+               str(row))
         cards = m["affiliate_cards"]
         ok(f"{m['id']} 카드 1개 이상", isinstance(cards, list) and len(cards) >= 1)
         if cards:
@@ -259,18 +278,31 @@ def test_real_data():
                [c["annual_fee"], c["discount_0"], c["discount_300k"], c["discount_700k"]], [0, 0, 0, 0])
         eq(f"{m['id']} links", m["links"], {"rental_cpa": "https://검증필요", "lump_sum_coupang": "https://검증필요"})
         ok(f"{m['id']} unique_tip", isinstance(m["unique_tip"], str) and len(m["unique_tip"].strip()) > 0)
-        # 숫자는 전부 0 (bool 제외)
-        nums = [v for v in flatten_numbers(m)]
-        ok(f"{m['id']} 모든 숫자 0", all(v == 0 for v in nums), str(nums))
+        if m["verified"] is True:
+            # 공식몰 확인 모델 — 출처 URL·검증 메모, 일시불가·렌탈료 입력됨
+            ok(f"{m['id']} price_note 공식몰 확인 메모", "공식몰 확인" in m["price_note"], m["price_note"])
+            ok(f"{m['id']} price_note 출처 URL", "http" in m["price_note"], m["price_note"])
+            ok(f"{m['id']} 일시불가 > 0", m["lump_sum_price"] > 0, str(m["lump_sum_price"]))
+            fees = [m["rental"][y][mt] for y in ("3y", "5y", "6y") for mt in ("self", "visit")]
+            ok(f"{m['id']} 렌탈료 1개 이상 > 0", any(v > 0 for v in fees), str(fees))
+        else:
+            # 미확인 모델 — 0원 · 검증필요 유지
+            eq(f"{m['id']} verified false", m["verified"], False)
+            eq(f"{m['id']} price_note", m["price_note"], "검증필요")
+            eq(f"{m['id']} 가격 0", [m["lump_sum_price"], m["annual_filter_cost"]], [0, 0])
+            for y in ("3y", "5y", "6y"):
+                eq(f"{m['id']} rental {y}", m["rental"].get(y), {"self": 0, "visit": 0})
+            nums = [v for v in flatten_numbers(m)]
+            ok(f"{m['id']} 모든 숫자 0", all(v == 0 for v in nums), str(nums))
 
-    # 실제 데이터로 블로그 스크립트가 크래시하지 않는지 (0원 상태 → '가격 입력 전' 안내)
+    # 미확인(0원) 모델: 실제 데이터로 블로그 스크립트가 크래시하지 않고 '가격 입력 전' 안내
     out_dir = TMP_DIR / "zero_real"
     proc = subprocess.run(
-        [sys.executable, str(SCRIPT_PATH), "--models", str(MODELS_PATH), "--model", "coway-chp-7211n",
+        [sys.executable, str(SCRIPT_PATH), "--models", str(MODELS_PATH), "--model", "coway-chp-8300r",
          "--template", "A", "--out-dir", str(out_dir), "--quiet"],
         capture_output=True, text=True, cwd=str(PROJECT_ROOT),
     )
-    ok("실데이터(0원) 스크립트 exit 0", proc.returncode == 0, proc.stderr[-400:])
+    ok("실데이터(0원 모델) 스크립트 exit 0", proc.returncode == 0, proc.stderr[-400:])
     if proc.returncode == 0:
         payload = json.loads((out_dir / "post_payload.json").read_text(encoding="utf-8"))
         eq("0원 모델 precalc has_price_data false", payload["precalc"]["has_price_data"], False)
@@ -278,6 +310,27 @@ def test_real_data():
         ok("0원 모델 경고 포함", any("0원" in w or "미검증" in w for w in payload["meta"]["warnings"]))
         ok("0원 모델 본문에 '가격 입력 전' 안내", any("가격 입력 전" in s for s in flatten_strings(payload["sections"])))
         ok("0원 모델 PNG 생성", (out_dir / payload["image_file"]).is_file())
+
+    # 공식몰 확인 모델(코웨이 CHP-7211N): 공식 가격으로 계산·'검증 완료' 표기
+    out_dir2 = TMP_DIR / "verified_real"
+    proc2 = subprocess.run(
+        [sys.executable, str(SCRIPT_PATH), "--models", str(MODELS_PATH), "--model", "coway-chp-7211n",
+         "--template", "A", "--out-dir", str(out_dir2), "--quiet"],
+        capture_output=True, text=True, cwd=str(PROJECT_ROOT),
+    )
+    ok("실데이터(검증완료 모델) 스크립트 exit 0", proc2.returncode == 0, proc2.stderr[-400:])
+    if proc2.returncode == 0:
+        payload2 = json.loads((out_dir2 / "post_payload.json").read_text(encoding="utf-8"))
+        ok("검증완료 모델 precalc has_price_data true", payload2["precalc"]["has_price_data"] is True)
+        eq("검증완료 모델 precalc lump_sum_price", payload2["precalc"]["lump_sum_price"], 1260000)
+        eq("검증완료 모델 precalc monthly_fee(5년 방문)", payload2["precalc"]["monthly_fee"], 38900)
+        ok("검증완료 모델 publish_ready true", payload2["meta"]["publish_ready"] is True)
+        ok("검증완료 모델 미검증 경고 없음", not any("미검증" in w for w in payload2["meta"]["warnings"]),
+           str(payload2["meta"]["warnings"]))
+        ok("검증완료 모델 링크 미입력 경고 포함",
+           any("links." in w and "검증필요" in w for w in payload2["meta"]["warnings"]),
+           str(payload2["meta"]["warnings"]))
+        ok("검증완료 모델 PNG 생성", (out_dir2 / payload2["image_file"]).is_file())
 
 
 def flatten_numbers(obj):
@@ -307,7 +360,13 @@ def test_csv_sync():
     data_csv, warnings, blank = SYNC.read_csv_models(CSV_PATH)
     eq("CSV 행 수 20", len(data_csv["models"]), 20)
     eq("CSV → 모델 완전 일치", data_csv["models"], data_json["models"])
-    eq("초기 CSV 경고 없음", warnings, [])
+    expected_warnings = []
+    for mid in sorted(VERIFIED_IDS):
+        expected_warnings += [
+            f"[{mid}] links.rental_cpa 가 아직 '검증필요' 입니다.",
+            f"[{mid}] links.lump_sum_coupang 가 아직 '검증필요' 입니다.",
+        ]
+    eq("CSV 경고 = 검증완료 모델 링크 미입력 20건", sorted(warnings), sorted(expected_warnings))
     eq("빈 행", blank, 0)
 
     # --export-csv 왕복 (JSON → CSV → 모델)

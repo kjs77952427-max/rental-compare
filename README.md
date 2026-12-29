@@ -4,8 +4,7 @@
 **순수 정적 웹앱** + **네이버 블로그 선계산·비교표 PNG·글 payload 생성기**입니다.
 
 - **서버 · DB · 로그인 · 개인정보 수집 0** — HTML/CSS/JS + `rental_models.json` 1파일. 계산은 전부 브라우저 안에서.
-- **가격 임의 생성 금지** — 초기 20개 모델의 가격·렌탈료·필터비·카드 할인·연회비는 **전부 0원**, `verified: false`,
-  `price_note: "검증필요"`, 링크는 `"https://검증필요"`. 공식몰에서 확인한 숫자만 직접 채워 넣습니다.
+- **가격 임의 생성 금지** — 공식몰에서 확인한 숫자만 넣습니다. 2026-12-29 기준 제조사 공식몰·고객센터 제품정보에서 확인한 **10종**은 `verified: true`로 일시불가·월 렌탈료(정상가 기준)가 입력되어 있고(출처 URL·프로모션 메모는 `price_note`), 확인하지 못한 **10종**은 0원·`verified: false`·`price_note: "검증필요"`입니다. 제휴 링크(`rental_cpa`·`lump_sum_coupang`)는 아직 전부 `"https://검증필요"`(미입력)입니다.
 - **현금 사은품** — 고정값 없이 슬라이더(0 ~ 50만 원, 1만 원 단위, 기본 0)로 사용자가 조절.
 - **양방향 분기 CTA** — 렌탈 유리 → `렌탈 상담·혜택 확인 (CPA)` / 일시불 유리 → `일시불 최저가 확인 (쿠팡/공식몰)`.
   링크가 아직 `"https://검증필요"` 이면 버튼이 비활성(링크 입력 전) 상태로 표시됩니다.
@@ -23,7 +22,8 @@ rental-compare/
 ├── styles.css                    모바일 우선(390px 기준) 스타일
 ├── calc.js                       계산 코어 — 브라우저(window.RentalCalc) + Node(require) 공용
 ├── app.js                        UI 로직 (rental_models.json fetch → 렌더)
-├── rental_models.json            모델 20개 데이터 (초기 전부 0원 · verified:false)
+├── rental_models.json            모델 20개 데이터 (2026-12-29 공식몰 확인 10종 verified:true · 미확인 10종 0원)
+├── official_rental_rates.json    공식몰 렌탈료 조사 원본 (2026-12-29 · 출처 URL·프로모션·불일치 메모)
 ├── rental_models_template.csv    엑셀/구글시트 편집용 시트 (utf-8-sig · BOM)
 ├── 1_패키지_설치.bat             Windows 더블클릭: Pillow 설치
 ├── 2_웹앱_로컬열기.bat           Windows 더블클릭: 로컬 서버 실행 + 브라우저 열기
@@ -312,7 +312,7 @@ python3 tests/test_webapp.py
 | 테스트 | 내용 |
 | --- | --- |
 | `test_calc.mjs` | 손계산 기대값 · 26개 케이스 불변식 · 3/5/6년·카드·관리 매트릭스 · 포맷 헬퍼 |
-| `test_blog_and_cross.py` | `calc_comparison` 동일 기대값 · **26케이스 × 24필드 JS==Python 완전 일치** · `rental_models.json` 전부 0원/`verified:false`/`검증필요` 검증 · CSV 왕복·오류 처리 · 템플릿 A/B/C/D 본문·표·링크 1개·고지 최상단·`unique_tip`·PNG 디코딩/깨짐 검증 |
+| `test_blog_and_cross.py` | `calc_comparison` 동일 기대값 · **26케이스 × 24필드 JS==Python 완전 일치** · `rental_models.json` 실제 데이터 검증(공식몰 확인 10종 `verified:true`·출처 메모·가격>0 / 미확인 10종 0원·`검증필요`) · CSV 왕복·오류 처리 · 템플릿 A/B/C/D 본문·표·링크 1개·고지 최상단·`unique_tip`·PNG 디코딩/깨짐 검증 |
 | `test_webapp.py` | 390px 모바일 초기 상태 · 테스트 입력 계산 · 카드 30만/70만 · 실적 미달 스위치 · 사은품 슬라이더 · 생수 토글(프리셋/직접입력) · URL 딥링크 · 320px 가로 넘침 없음 · 콘솔 오류 없음 |
 
 > `tests/cases.json` 과 `tests/preview/*` 의 금액은 **테스트 전용 가상 값**입니다. 실제 `rental_models.json` 에는 절대 섞지 마세요.

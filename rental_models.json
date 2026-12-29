@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "description": "정수기 일시불 vs 렌탈 실총액 비교 데이터. 초기 가격은 전부 0원(검증필요)이며, 공식몰에서 확인한 값만 입력하세요.",
-  "updated_at": null,
+  "description": "정수기 일시불 vs 렌탈 실총액 비교 데이터. 제조사 공식몰·고객센터 제품정보에서 확인한 일시불가·월 렌탈료(정상가 기준)만 verified=true로 입력되어 있고, 확인하지 못한 모델은 0원(검증필요)입니다.",
+  "updated_at": "2026-12-29",
   "models": [
     {
       "id": "coway-chp-7211n",
@@ -9,22 +9,22 @@
       "brand": "코웨이",
       "model_name": "아이콘 정수기 2 (CHP-7211N)",
       "type": "냉온정 직수",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.coway.com/product/detail?prdno=1494 · 월 렌탈료는 코웨이닷컴 표의 정상가(자동이체 1,000원 할인 반영) 기준 · 프로모션(별도): 매월 4,000원 할인 + 3년 3개월 반값·5년 첫 6개월 10,000원·7년 첫 12개월 10,000원",
+      "lump_sum_price": 1260000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
-          "self": 0,
-          "visit": 0
+          "self": 38900,
+          "visit": 41900
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 35900,
+          "visit": 38900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 33900,
+          "visit": 36900
         }
       },
       "affiliate_cards": [
@@ -48,22 +48,22 @@
       "brand": "코웨이",
       "model_name": "아이콘 정수기 스탠다드 (CP-7211N)",
       "type": "냉정",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.coway.com/product/detail?prdno=1494 · 공식 명칭 아이콘 정수기 2 냉정(CP-7211N_V2) · 월 렌탈료는 정상가(자동이체 1,000원 할인 반영) 기준 · 프로모션(별도): 매월 4,000원 할인, 7년 첫 12개월 10,000원",
+      "lump_sum_price": 1140000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
-          "self": 0,
-          "visit": 0
+          "self": 36900,
+          "visit": 39900
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 33900,
+          "visit": 36900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 31900,
+          "visit": 34900
         }
       },
       "affiliate_cards": [
@@ -87,22 +87,22 @@
       "brand": "코웨이",
       "model_name": "아이콘 얼음정수기 (CHPI-7400N)",
       "type": "얼음냉온",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.coway.com/product/detail?prdno=1148 · 얼음정수기 오리지널은 자가관리 없이 방문관리(4개월 주기)만 운영 · 월 렌탈료는 정상가 기준 · 프로모션(별도): 매월 5,000원 할인 + 약정별 반값(최대 12개월)",
+      "lump_sum_price": 2380000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
           "self": 0,
-          "visit": 0
+          "visit": 56900
         },
         "5y": {
           "self": 0,
-          "visit": 0
+          "visit": 53400
         },
         "6y": {
           "self": 0,
-          "visit": 0
+          "visit": 51900
         }
       },
       "affiliate_cards": [
@@ -282,9 +282,9 @@
       "brand": "LG 퓨리케어",
       "model_name": "듀얼 빌트인 정수기 (WU923AS)",
       "type": "언더싱크",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.lge.co.kr/product/care-solutions/water-purifiers/wu923as · 공식 명칭 LG 퓨리케어 정수기(듀얼, 냉온정) · LG 가전구독은 3년 약정이 없어 4·5·6년만 운영 · 월 렌탈료는 정상가 기준(4년 1~12회차 반값 프로모션 별도) · 일시불가는 회원 할인 적용 구매가(정가 2,260,000원)",
+      "lump_sum_price": 1934000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
@@ -292,12 +292,12 @@
           "visit": 0
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 39900,
+          "visit": 42900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 36900,
+          "visit": 39900
         }
       },
       "affiliate_cards": [
@@ -477,22 +477,22 @@
       "brand": "쿠쿠",
       "model_name": "인스퓨어 스팀 100 끓인물 (CP-ABS100G)",
       "type": "끓인물",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.cuckoo.co.kr/rental/productView?idx=1298 · 현재 판매 색상 SKU CP-ABS100GWT(S) 기준 · 월 렌탈료는 쿠쿠몰 '기본렌탈료'(정상가) 기준, 반값 할인렌탈료는 별도 · 3년 약정은 의무 36개월/총 60개월",
+      "lump_sum_price": 2250000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
-          "self": 0,
-          "visit": 0
+          "self": 48900,
+          "visit": 51900
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 43900,
+          "visit": 45900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 41900,
+          "visit": 43900
         }
       },
       "affiliate_cards": [
@@ -516,22 +516,22 @@
       "brand": "쿠쿠",
       "model_name": "인스퓨어 제로 100 슬림 얼음 (CP-AHS100H)",
       "type": "얼음끓인",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.cuckoo.co.kr/rental/productView?cateUid=223&idx=402 · 현재 판매 색상 SKU CP-AHS100HEBR 기준 · 월 렌탈료는 '기본렌탈료'(정상가) 기준 · 프로모션(별도): 최대 15개월 반값 · 3년 약정은 의무 36개월/총 60개월",
+      "lump_sum_price": 2850000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
-          "self": 0,
-          "visit": 0
+          "self": 64900,
+          "visit": 67900
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 58900,
+          "visit": 60900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 56900,
+          "visit": 58900
         }
       },
       "affiliate_cards": [
@@ -555,22 +555,22 @@
       "brand": "쿠쿠",
       "model_name": "인스퓨어 100도씨 끓인물 (CP-TS100S)",
       "type": "냉온정",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.cuckoo.co.kr/rental/productView?idx=546 · 현재 판매 색상 SKU CP-TS100WS 기준 · 월 렌탈료는 '기본렌탈료'(정상가) 기준 · 프로모션(별도): 60·72개월 최대 10개월 무료(36개월은 반값 없음) · 3년 약정은 의무 36개월/총 60개월",
+      "lump_sum_price": 2050000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
-          "self": 0,
-          "visit": 0
+          "self": 46900,
+          "visit": 49900
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 40900,
+          "visit": 42900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 38900,
+          "visit": 40900
         }
       },
       "affiliate_cards": [
@@ -594,9 +594,9 @@
       "brand": "쿠쿠",
       "model_name": "인스퓨어 미니 100 (CP-SS011W)",
       "type": "냉정",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: https://www.cuckoo.co.kr/rental/productView?idx=1240 · 현재 판매 색상 SKU CP-SS011WSV 기준 · 약정은 5·6년(60·72개월)만 운영, 3년 없음 · 월 렌탈료는 '기본렌탈료'(정상가) 기준 · 프로모션(별도): 타임딜·최대 6개월 반값",
+      "lump_sum_price": 2500000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
@@ -604,12 +604,12 @@
           "visit": 0
         },
         "5y": {
-          "self": 0,
-          "visit": 0
+          "self": 50900,
+          "visit": 52900
         },
         "6y": {
-          "self": 0,
-          "visit": 0
+          "self": 48900,
+          "visit": 50900
         }
       },
       "affiliate_cards": [
@@ -631,20 +631,20 @@
       "id": "chungho-wi-60c9560m",
       "category": "water_purifier",
       "brand": "청호나이스",
-      "model_name": "뉴아이스트리 얼음정수기 (WI-60C9560M)",
+      "model_name": "SANITA 얼음냉온정수기 (WI-60C9560M)",
       "type": "얼음냉온",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: 청호나이스 고객센터 제품정보 https://www.chungho-cs.com/goods/goods_view.php?goodsNo=1000000011 · 공식 명칭 얼음냉온정수기 SANITA(기존 모델명 '뉴아이스트리'와 다름) · 방문관리(2개월 점검)만 운영, 3·5년 약정만 확인 · 약정할인 규정가(등록비 면제) 기준, 제휴카드 적용 시 3년 29,900원·5년 27,900원",
+      "lump_sum_price": 2530000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
           "self": 0,
-          "visit": 0
+          "visit": 52900
         },
         "5y": {
           "self": 0,
-          "visit": 0
+          "visit": 50900
         },
         "6y": {
           "self": 0,
@@ -670,20 +670,20 @@
       "id": "chungho-chp-5351d",
       "category": "water_purifier",
       "brand": "청호나이스",
-      "model_name": "에스프레카페 (CHP-5351D)",
+      "model_name": "휘카페-IV 엣지 (CHP-5351DL)",
       "type": "커피얼음",
-      "verified": false,
-      "price_note": "검증필요",
-      "lump_sum_price": 0,
+      "verified": true,
+      "price_note": "공식몰 확인(2026-12-29) · 출처: 청호나이스 고객센터 제품정보 https://www.chungho-cs.com/goods/goods_view.php?goodsNo=1000000000 · 공식 모델은 휘카페-IV 엣지(CHP-5351DL)로 기존 '에스프레카페' 명칭과 다름(에스프레카페는 별도 모델 WF-60C90521M) · 방문관리만, 3·5년 약정만 확인 · 약정할인 규정가(등록비 면제) 기준, 제휴카드 적용 시 3년 25,900원·5년 23,900원",
+      "lump_sum_price": 2530000,
       "annual_filter_cost": 0,
       "rental": {
         "3y": {
           "self": 0,
-          "visit": 0
+          "visit": 48900
         },
         "5y": {
           "self": 0,
-          "visit": 0
+          "visit": 46900
         },
         "6y": {
           "self": 0,
