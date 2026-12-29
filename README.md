@@ -70,7 +70,14 @@ python3 -m http.server 8080
 
 ---
 
-## 3. 1분 배포 (Vercel / Cloudflare Pages)
+## 3. 1분 배포 (GitHub Pages / Vercel / Cloudflare Pages)
+
+### GitHub Pages (현재 배포 주소)
+
+`main` 브랜치를 `kjs77952427-max/rental-compare` 에 푸시하면 GitHub Pages 에 자동 반영됩니다.
+
+- 주소: **https://kjs77952427-max.github.io/rental-compare**
+- 블로그 생성기(`blog_precalc_and_card.py`)의 `--app-url` 기본값이 이 주소라서, 따로 지정하지 않아도 글 속 링크가 이 계산기로 연결됩니다.
 
 ### Vercel (CLI)
 
@@ -87,7 +94,7 @@ npx vercel --prod         # 질문에서 Framework Preset: Other, Output Directo
 Cloudflare 대시보드 → **Workers & Pages → Create → Pages → Direct Upload** →
 이 폴더(`rental-compare/`)를 그대로 드래그 → Deploy. 빌드 명령·출력 폴더 설정 없음.
 
-배포 후 받은 주소(예: `https://rental-compare.vercel.app`)를 블로그 스크립트의 `--app-url` 에 넣으면
+다른 곳에 배포해 받은 주소(예: `https://rental-compare.vercel.app`)를 쓰려면 블로그 스크립트의 `--app-url` 에 넣으세요.
 글 속 링크가 그대로 이 계산기로 연결됩니다. (URL 쿼리로 조건이 자동 세팅됩니다:
 `?model=…&years=5&manage=visit&card=300k&gift=100000&water=40000`)
 
@@ -202,11 +209,10 @@ python3 scripts/blog_precalc_and_card.py --list-models
 python3 scripts/blog_precalc_and_card.py \
   --model coway-chp-7211n --template A \
   --years 5 --manage visit --card-tier 300k \
-  --cash-gift 100000 --water-monthly 40000 \
-  --app-url https://rental-compare.vercel.app
+  --cash-gift 100000 --water-monthly 40000
 
 # 모델 번호(1~20) 로 지정 + 템플릿 자동 로테이션(날짜+모델 순환, 같은 날짜엔 항상 같은 결과)
-python3 scripts/blog_precalc_and_card.py --index 5 --template auto --app-url https://rental-compare.vercel.app
+python3 scripts/blog_precalc_and_card.py --index 5 --template auto
 ```
 
 ### 옵션
@@ -220,7 +226,7 @@ python3 scripts/blog_precalc_and_card.py --index 5 --template auto --app-url htt
 | `--card-tier 0\|300k\|700k` | `0` | 제휴카드 전월 실적 |
 | `--cash-gift <원>` | `0` | 현금 사은품 (0~500000, 1만 원 단위 권장) |
 | `--water-monthly <원>` | `0` | 생수 월 지출(원). 템플릿 D는 0이면 3~4인 가구 가정 40,000원 적용(경고 출력) |
-| `--app-url <주소>` | `https://example.com/rental-compare` | **배포한 웹앱 주소로 꼭 바꾸세요** (기본값이면 경고) |
+| `--app-url <주소>` | `https://kjs77952427-max.github.io/rental-compare` | 배포된 웹앱 주소 (자리표시자 `example.com` 이면 경고) |
 | `--out-dir <폴더>` | `output/{날짜}_{모델id}_{템플릿}` | 출력 폴더 |
 | `--date YYYY-MM-DD` | 오늘 | 글 날짜 |
 | `--sample-label <문구>` | 없음 | PNG에 `SAMPLE` 라벨 강제 표시 (테스트 미리보기용) |
@@ -344,4 +350,4 @@ python3 tests/test_webapp.py
 - `rental_models.json` 을 못 불러옴 → `file://` 로 열지 말고 로컬 서버/배포 주소로 여세요.
 - 카드 실적별 총액이 이상함 → 해당 모델의 `discount_300k`/`discount_700k`·`annual_fee` 입력 여부와 `--card-tier` 값을 확인하세요.
 - PNG 글자가 깨짐 → `RENTAL_CARD_FONT` 로 한글 지원 TTF를 지정하세요.
-- 복사한 `post_payload.json` 의 링크가 기본 예시 주소 → `--app-url` 에 실제 배포 주소를 넣어 다시 생성하세요.
+- 복사한 `post_payload.json` 의 링크가 예시 주소(`example.com`) → `--app-url` 에 실제 배포 주소를 넣어 다시 생성하세요.

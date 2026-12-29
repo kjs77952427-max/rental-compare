@@ -636,15 +636,28 @@ def test_blog_templates(fixture: Path, verified_fixture: Path):
         ok("[verified] disclaimer 에 검증 전 없음", "검증 전" not in p["disclaimer"])
         eq("[verified] model.verified true", p["model"]["verified"], True)
 
-    # 자동 링크 검증: --app-url 기본값이면 경고
+    # --app-url 기본값은 실제 GitHub Pages 주소 — 자리표시자 경고 없음
+    eq("[app-url 기본값] GitHub Pages 주소", BLOG.DEFAULT_APP_URL, "https://kjs77952427-max.github.io/rental-compare")
+    out_def = TMP_DIR / "tpl_default_url"
+    subprocess.run(
+        [sys.executable, str(SCRIPT_PATH), "--models", str(fixture), "--model", "sample-test-purifier",
+         "--template", "C", "--out-dir", str(out_def), "--date", "2026-12-29", "--quiet"],
+        capture_output=True, text=True, cwd=str(PROJECT_ROOT),
+    )
+    p = json.loads((out_def / "post_payload.json").read_text(encoding="utf-8"))
+    ok("[app-url 기본값] 링크가 GitHub Pages 로 시작", p["webapp_link"].startswith("https://kjs77952427-max.github.io/rental-compare?"), p["webapp_link"])
+    ok("[app-url 기본값] 자리표시자 경고 없음", not any("웹앱 주소" in w for w in p["meta"]["warnings"]), str(p["meta"]["warnings"]))
+
+    # --app-url 에 자리표시자(example.com)를 주면 경고
     out_ph = TMP_DIR / "tpl_placeholder_url"
     subprocess.run(
         [sys.executable, str(SCRIPT_PATH), "--models", str(fixture), "--model", "sample-test-purifier",
-         "--template", "C", "--out-dir", str(out_ph), "--date", "2026-12-29", "--quiet"],
+         "--template", "C", "--app-url", "https://example.com/rental-compare",
+         "--out-dir", str(out_ph), "--date", "2026-12-29", "--quiet"],
         capture_output=True, text=True, cwd=str(PROJECT_ROOT),
     )
     p = json.loads((out_ph / "post_payload.json").read_text(encoding="utf-8"))
-    ok("[app-url 기본값] 경고", any("웹앱 주소가 기본값" in w for w in p["meta"]["warnings"]), str(p["meta"]["warnings"]))
+    ok("[app-url 자리표시자] 경고", any("웹앱 주소가 자리표시자" in w for w in p["meta"]["warnings"]), str(p["meta"]["warnings"]))
 
     # --list-models (실데이터) · 잘못된 모델 id
     proc = subprocess.run([sys.executable, str(SCRIPT_PATH), "--list-models"], capture_output=True, text=True, cwd=str(PROJECT_ROOT))

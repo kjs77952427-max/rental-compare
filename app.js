@@ -391,6 +391,8 @@
     var overrideOn = overrideInUse();
 
     renderControls(base);
+    var cs = $('condSummary');
+    if (cs) cs.textContent = conditionSummary(res);
     renderBanner(base, overrideOn);
     renderVerdict(base, res, incomplete, overrideOn);
     renderCTA(base, res, incomplete);
@@ -456,11 +458,13 @@
     var hint = $('cardTierHint');
     if (state.cardMissed && state.cardTier !== '0') {
       hint.textContent = '실적 미달 스위치 ON → 0원 기준 계산 중';
-      hint.style.color = '#c2410c';
+      hint.classList.add('is-on');
     } else if (state.cardMissed && state.cardTier === '0') {
       hint.textContent = '';
+      hint.classList.remove('is-on');
     } else {
       hint.textContent = '';
+      hint.classList.remove('is-on');
     }
 
     // 테스트 입력 라벨
@@ -488,11 +492,13 @@
     var line = $('verdictLine');
     var diff = $('verdictDiff');
     var sample = $('verdictSample');
+    var kicker = $('verdictKicker');
 
     if (incomplete) {
       card.classList.add('is-neutral');
       badge.className = 'verdict-badge is-neutral';
       badge.textContent = '가격 입력 전';
+      if (kicker) kicker.textContent = '가격을 입력하면 바로 비교해 드려요';
       line.textContent = '아직 공식몰 가격이 입력되지 않았어요';
       diff.textContent = "위 '🧪 테스트 입력'에서 임시 가격을 넣어 보거나, rental_models.json(또는 CSV)에 공식몰 확인 가격을 입력하면 바로 판정됩니다.";
       sample.hidden = true;
@@ -501,6 +507,7 @@
 
     sample.hidden = !overrideOn;
     var head = conditionSummary(res) + ' 기준';
+    if (kicker) kicker.textContent = res.years + '년간 총액 비교';
 
     if (res.diff === 0) {
       card.classList.add('is-neutral');
@@ -665,19 +672,23 @@
     table.appendChild(thead);
 
     var tbody = document.createElement('tbody');
+    var lastKind = '';
     function row(kind, text, amount, cls, numCls) {
       var tr = document.createElement('tr');
       if (cls) tr.className = cls;
-      tr.appendChild(el('td', 'kind', kind));
+      var showKind = kind && (kind !== lastKind || cls === 'is-total');
+      var kindCls = kind === '일시불' ? 'kind-lump' : kind === '렌탈' ? 'kind-rental' : 'kind-ref';
+      tr.appendChild(el('td', 'kind ' + kindCls, showKind ? kind : ''));
+      lastKind = kind;
       tr.appendChild(el('td', null, text));
       var td = el('td', 'num' + (numCls ? ' ' + numCls : ''), amount);
       tr.appendChild(td);
       tbody.appendChild(tr);
     }
 
-    row('일시불', '일시불 구매가', RC.formatWon(res.lumpSumPrice));
+    row('일시불', '구매가', RC.formatWon(res.lumpSumPrice));
     row('일시불', '필터 유지비 (연 ' + RC.formatWon(res.annualFilterCost) + ' × ' + res.years + '년)', '+' + RC.formatWon(res.annualFilterCost * res.years));
-    row('일시불', '일시불 총액', RC.formatWon(res.totalLumpSum), 'is-total');
+    row('일시불', '총액', RC.formatWon(res.totalLumpSum), 'is-total');
 
     row('렌탈', '월 렌탈료 (' + RC.formatWon(res.monthlyFee) + ' × ' + res.months + '개월)', RC.formatWon(res.monthlyFee * res.months));
     if (res.cardTier !== '0') {
@@ -689,7 +700,7 @@
     if (res.cashGift > 0) {
       row('렌탈', '현금 사은품', '−' + RC.formatWon(res.cashGift), null, 'neg');
     }
-    row('렌탈', '렌탈 총액 (' + (res.cardTier === '0' ? '카드 미사용' : '카드 적용') + ')', RC.formatWon(res.totalRentalWithCard), 'is-total');
+    row('렌탈', '총액 (' + (res.cardTier === '0' ? '카드 미사용' : '카드 적용') + ')', RC.formatWon(res.totalRentalWithCard), 'is-total');
 
     if (res.cardTier !== '0') {
       row('참고', '렌탈 총액 (카드 미사용)', RC.formatWon(res.totalRentalBase));

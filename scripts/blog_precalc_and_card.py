@@ -14,7 +14,7 @@
   python3 scripts/blog_precalc_and_card.py --model coway-chp-7211n --template A
   python3 scripts/blog_precalc_and_card.py --index 5 --template B --years 5 --manage visit \
       --card-tier 300k --cash-gift 100000 --water-monthly 40000 \
-      --app-url https://rental-compare.vercel.app --out-dir output/test
+      --app-url https://kjs77952427-max.github.io/rental-compare --out-dir output/test
   python3 scripts/blog_precalc_and_card.py --list-models
 
 템플릿
@@ -54,7 +54,7 @@ FONT_CANDIDATES = [
     "/System/Library/Fonts/AppleSDGothicNeo.ttc",
 ]
 
-DEFAULT_APP_URL = "https://example.com/rental-compare"
+DEFAULT_APP_URL = "https://kjs77952427-max.github.io/rental-compare"
 
 YEARS = (3, 5, 6)
 MANAGE_TYPES = ("self", "visit")
@@ -1290,7 +1290,7 @@ def collect_warnings(model: dict, opts: dict, res: dict, app_url: str, extra: li
         warnings.append("제휴카드 연회비가 0원으로 입력되어 있습니다 — 연회비가 있다면 입력하세요.")
     low = app_url.lower()
     if ("example.com" in low) or ("검증필요" in app_url) or not low.startswith(("http://", "https://")):
-        warnings.append(f"웹앱 주소가 기본값/자리표시자입니다 — --app-url 로 실제 배포 주소를 넣으세요. (현재: {app_url})")
+        warnings.append(f"웹앱 주소가 자리표시자입니다 — --app-url 로 실제 배포 주소를 넣으세요. (현재: {app_url})")
     links = model.get("links") or {}
     for k in ("rental_cpa", "lump_sum_coupang"):
         v = str(links.get(k) or "")
