@@ -1,0 +1,6 @@
+# 실행 결과물 · 캐시
+output/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

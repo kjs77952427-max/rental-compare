@@ -1,0 +1,21 @@
+﻿id,category,brand,model_name,type,verified,price_note,lump_sum_price,annual_filter_cost,rental_3y_self,rental_3y_visit,rental_5y_self,rental_5y_visit,rental_6y_self,rental_6y_visit,card_name,card_annual_fee,discount_0,discount_300k,discount_700k,link_rental_cpa,link_lump_sum_coupang,unique_tip
+coway-chp-7211n,water_purifier,코웨이,아이콘 정수기 2 (CHP-7211N),냉온정 직수,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,냉수·온수·정수 3WAY 직수형 · 필터 교체 주기와 출수 온도 확인
+coway-cp-7211n,water_purifier,코웨이,아이콘 정수기 스탠다드 (CP-7211N),냉정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,냉수·정수 2WAY · 온수 기능이 필요 없을 때 비교해 볼 모델
+coway-chpi-7400n,water_purifier,코웨이,아이콘 얼음정수기 (CHPI-7400N),얼음냉온,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,얼음·냉수·온수 · 제빙 시간·소음과 얼음통 위생 관리 확인
+coway-chp-8300r,water_purifier,코웨이,노블 정수기 가로/세로 (CHP-8300R),빌트인,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,빌트인 설치형 · 상부장/하부장 시공 가능 여부와 설치비 확인
+lg-wd507aw,water_purifier,LG 퓨리케어,오브제컬렉션 정수기 (WD507AW),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,냉수·온수·정수 · 오브제컬렉션 컬러·설치 폭 확인
+lg-wd505as,water_purifier,LG 퓨리케어,오브제컬렉션 상하좌우 (WD505AS),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,상하좌우 회전 출수 · 설치 여유 공간과 컬러 선택지 확인
+lg-wd721aw,water_purifier,LG 퓨리케어,오브제컬렉션 얼음정수기 (WD721AW),얼음냉온,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,얼음·냉수·온수 · 제빙량과 얼음통 관리 방식 확인
+lg-wu923as,water_purifier,LG 퓨리케어,듀얼 빌트인 정수기 (WU923AS),언더싱크,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,싱크대 하부 설치형 · 설치 공간·배수·전원 조건 확인
+skm-wpu-jac104s,water_purifier,SK매직,초소형 직수 정수기 (WPU-JAC104S),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,초소형 직수형 · 좁은 주방·1~2인 가구 설치 검토
+skm-wpu-iac405s,water_purifier,SK매직,원코크 얼음물 정수기 (WPU-IAC405S),얼음냉온,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,얼음·냉수·온수 · 제빙 성능과 소음 확인
+skm-wpu-a1100c,water_purifier,SK매직,스스로 직수 정수기 (WPU-A1100C),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,냉수·온수·정수 직수형 · 자가 살균·필터 관리 방식 확인
+skm-wpu-i220c,water_purifier,SK매직,올인원 플러스 직수 (WPU-I220C),얼음냉온,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,얼음·냉수·온수 올인원 · 제빙·살균 기능 확인
+cuckoo-cp-abs100g,water_purifier,쿠쿠,인스퓨어 스팀 100 끓인물 (CP-ABS100G),끓인물,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,100℃ 끓인 물 출수 · 끓임 대기 시간과 전력 소비 확인
+cuckoo-cp-ahs100h,water_purifier,쿠쿠,인스퓨어 제로 100 슬림 얼음 (CP-AHS100H),얼음끓인,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,끓인 물 + 얼음 · 제빙 시간과 본체 폭 확인
+cuckoo-cp-ts100s,water_purifier,쿠쿠,인스퓨어 100도씨 끓인물 (CP-TS100S),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,끓인 물·냉수·정수 · 출수 온도와 필터 교체 주기 확인
+cuckoo-cp-ss011w,water_purifier,쿠쿠,인스퓨어 미니 100 (CP-SS011W),냉정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,미니 사이즈 · 1~2인 가구·원룸 설치 검토
+chungho-wi-60c9560m,water_purifier,청호나이스,뉴아이스트리 얼음정수기 (WI-60C9560M),얼음냉온,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,얼음·냉수·온수 · 제빙량과 얼음통 위생 관리 확인
+chungho-chp-5351d,water_purifier,청호나이스,에스프레카페 (CHP-5351D),커피얼음,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,커피(캡슐) + 얼음·정수 · 캡슐 비용은 별도로 계산 필요
+chungho-wp-20c9560n,water_purifier,청호나이스,직수 정수기 Compact (WP-20C9560N),냉온정,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,컴팩트 직수형 · 설치 폭과 필터 교체 주기 확인
+chungho-chp-5341d,water_purifier,청호나이스,세니타 냉온정수기 (CHP-5341D),역삼투압,false,검증필요,0,0,0,0,0,0,0,0,검증필요,0,0,0,0,https://검증필요,https://검증필요,역삼투압(RO) 방식 · 필터 교체 주기와 폐수량 확인

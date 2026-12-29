@@ -1,0 +1,157 @@
+{
+  "_comment": "테스트 전용 가상 데이터입니다. 실제 가격이 아니며 rental_models.json 과 무관합니다.",
+  "models": [
+    {
+      "id": "m1-basic",
+      "category": "water_purifier",
+      "brand": "테스트A",
+      "model_name": "기본 모델",
+      "type": "냉온정",
+      "verified": true,
+      "price_note": "검증완료",
+      "lump_sum_price": 1200000,
+      "annual_filter_cost": 150000,
+      "rental": {
+        "3y": { "self": 35000, "visit": 44000 },
+        "5y": { "self": 39000, "visit": 49000 },
+        "6y": { "self": 37000, "visit": 47000 }
+      },
+      "affiliate_cards": [
+        { "card_name": "테스트카드", "annual_fee": 20000, "discount_0": 0, "discount_300k": 15000, "discount_700k": 25000 }
+      ],
+      "links": { "rental_cpa": "https://example.com/r", "lump_sum_coupang": "https://example.com/l" },
+      "unique_tip": "테스트"
+    },
+    {
+      "id": "m2-no-card",
+      "category": "water_purifier",
+      "brand": "테스트B",
+      "model_name": "카드 없는 모델",
+      "type": "냉정",
+      "verified": true,
+      "price_note": "검증완료",
+      "lump_sum_price": 700000,
+      "annual_filter_cost": 90000,
+      "rental": {
+        "3y": { "self": 25000, "visit": 30000 },
+        "5y": { "self": 22000, "visit": 27000 },
+        "6y": { "self": 20000, "visit": 25000 }
+      },
+      "affiliate_cards": [],
+      "links": { "rental_cpa": "https://example.com/r", "lump_sum_coupang": "https://example.com/l" },
+      "unique_tip": "테스트"
+    },
+    {
+      "id": "m3-discount-zero-net",
+      "category": "water_purifier",
+      "brand": "테스트C",
+      "model_name": "할인이 렌탈료보다 큰 모델",
+      "type": "얼음냉온",
+      "verified": true,
+      "price_note": "검증완료",
+      "lump_sum_price": 900000,
+      "annual_filter_cost": 100000,
+      "rental": {
+        "3y": { "self": 15000, "visit": 18000 },
+        "5y": { "self": 15000, "visit": 18000 },
+        "6y": { "self": 15000, "visit": 18000 }
+      },
+      "affiliate_cards": [
+        { "card_name": "과한할인카드", "annual_fee": 30000, "discount_0": 0, "discount_300k": 25000, "discount_700k": 40000 }
+      ],
+      "links": { "rental_cpa": "https://example.com/r", "lump_sum_coupang": "https://example.com/l" },
+      "unique_tip": "테스트"
+    },
+    {
+      "id": "m4-gift-gt-lump",
+      "category": "water_purifier",
+      "brand": "테스트D",
+      "model_name": "사은품이 큰 모델",
+      "type": "끓인물",
+      "verified": true,
+      "price_note": "검증완료",
+      "lump_sum_price": 50000,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": { "self": 10000, "visit": 12000 },
+        "5y": { "self": 10000, "visit": 12000 },
+        "6y": { "self": 10000, "visit": 12000 }
+      },
+      "affiliate_cards": [
+        { "card_name": "기본카드", "annual_fee": 0, "discount_0": 0, "discount_300k": 0, "discount_700k": 0 }
+      ],
+      "links": { "rental_cpa": "https://example.com/r", "lump_sum_coupang": "https://example.com/l" },
+      "unique_tip": "테스트"
+    },
+    {
+      "id": "m5-zeros",
+      "category": "water_purifier",
+      "brand": "테스트E",
+      "model_name": "전부 0원 모델",
+      "type": "빌트인",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": { "self": 0, "visit": 0 },
+        "5y": { "self": 0, "visit": 0 },
+        "6y": { "self": 0, "visit": 0 }
+      },
+      "affiliate_cards": [
+        { "card_name": "검증필요", "annual_fee": 0, "discount_0": 0, "discount_300k": 0, "discount_700k": 0 }
+      ],
+      "links": { "rental_cpa": "https://검증필요", "lump_sum_coupang": "https://검증필요" },
+      "unique_tip": "테스트"
+    },
+    {
+      "id": "m6-nondiv-filter",
+      "category": "water_purifier",
+      "brand": "테스트F",
+      "model_name": "필터비 12로 안 나눠지는 모델",
+      "type": "언더싱크",
+      "verified": true,
+      "price_note": "검증완료",
+      "lump_sum_price": 800000,
+      "annual_filter_cost": 100000,
+      "rental": {
+        "3y": { "self": 20000, "visit": 22000 },
+        "5y": { "self": 18000, "visit": 20000 },
+        "6y": { "self": 17000, "visit": 19000 }
+      },
+      "affiliate_cards": [
+        { "card_name": "소액카드", "annual_fee": 10000, "discount_0": 0, "discount_300k": 5000, "discount_700k": 8000 }
+      ],
+      "links": { "rental_cpa": "https://example.com/r", "lump_sum_coupang": "https://example.com/l" },
+      "unique_tip": "테스트"
+    }
+  ],
+  "cases": [
+    { "note": "기본 5년 방문 카드30 사은품10만", "model": 0, "years": 5, "manage": "visit", "cardTier": "300k", "cashGift": 100000, "waterMonthly": 0 },
+    { "note": "기본 5년 자가 카드0 사은품10만", "model": 0, "years": 5, "manage": "self", "cardTier": "0", "cashGift": 100000, "waterMonthly": 0 },
+    { "note": "기본 3년 자가 카드70 + 생수4만", "model": 0, "years": 3, "manage": "self", "cardTier": "700k", "cashGift": 0, "waterMonthly": 40000 },
+    { "note": "기본 6년 방문 카드0", "model": 0, "years": 6, "manage": "visit", "cardTier": "0", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "기본 5년 방문 카드30 사은품50만 + 생수2만", "model": 0, "years": 5, "manage": "visit", "cardTier": "300k", "cashGift": 500000, "waterMonthly": 20000 },
+    { "note": "카드 배열 비어 있음", "model": 1, "years": 5, "manage": "visit", "cardTier": "300k", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "카드 배열 비어 있음 + 사은품", "model": 1, "years": 3, "manage": "self", "cardTier": "700k", "cashGift": 30000, "waterMonthly": 0 },
+    { "note": "할인 > 렌탈료 → 순부담 0", "model": 2, "years": 5, "manage": "self", "cardTier": "300k", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "할인 > 렌탈료 (방문/70만)", "model": 2, "years": 5, "manage": "visit", "cardTier": "700k", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "사은품 > 일시불가 → 손익분기 0개월", "model": 3, "years": 5, "manage": "visit", "cardTier": "0", "cashGift": 100000, "waterMonthly": 0 },
+    { "note": "사은품 > 일시불가 (3년/카드30)", "model": 3, "years": 3, "manage": "self", "cardTier": "300k", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "전부 0원 → hasPriceData false", "model": 4, "years": 5, "manage": "visit", "cardTier": "0", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "전부 0원 + 사은품/생수", "model": 4, "years": 6, "manage": "self", "cardTier": "700k", "cashGift": 100000, "waterMonthly": 40000 },
+    { "note": "필터비 12로 안 나눠짐 → 정수 올림", "model": 5, "years": 5, "manage": "visit", "cardTier": "0", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "필터비 비분할 + 카드30 + 사은품", "model": 5, "years": 5, "manage": "self", "cardTier": "300k", "cashGift": 10000, "waterMonthly": 30000 },
+    { "note": "필터비 비분할 6년 카드70", "model": 5, "years": 6, "manage": "visit", "cardTier": "700k", "cashGift": 50000, "waterMonthly": 10000 },
+    { "note": "기본 5년 방문 카드0", "model": 0, "years": 5, "manage": "visit", "cardTier": "0", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "기본 3년 방문 카드30", "model": 0, "years": 3, "manage": "visit", "cardTier": "300k", "cashGift": 0, "waterMonthly": 0 },
+    { "note": "기본 6년 자가 카드70 사은품10만 + 생수4만", "model": 0, "years": 6, "manage": "self", "cardTier": "700k", "cashGift": 100000, "waterMonthly": 40000 },
+    { "note": "카드 없는 모델 6년 방문 + 사은품", "model": 1, "years": 6, "manage": "visit", "cardTier": "0", "cashGift": 50000, "waterMonthly": 0 },
+    { "note": "할인 과다 3년 자가 카드0 + 사은품", "model": 2, "years": 3, "manage": "self", "cardTier": "0", "cashGift": 10000, "waterMonthly": 0 },
+    { "note": "정규화: years=4→5, cardTier=bogus→0, gift=-5000→0, water=-100→0", "model": 0, "years": 4, "manage": "visit", "cardTier": "bogus", "cashGift": -5000, "waterMonthly": -100 },
+    { "note": "정규화: manage=x→visit, gift=999999→500000", "model": 0, "years": 5, "manage": "x", "cardTier": "300k", "cashGift": 999999, "waterMonthly": 0 },
+    { "note": "사은품 큰 모델 5년 자가 카드70 + 생수", "model": 3, "years": 5, "manage": "self", "cardTier": "700k", "cashGift": 100000, "waterMonthly": 40000 },
+    { "note": "필터비 비분할 3년 방문 카드30 + 생수2만", "model": 5, "years": 3, "manage": "visit", "cardTier": "300k", "cashGift": 0, "waterMonthly": 20000 },
+    { "note": "기본 5년 자가 카드30 사은품10만 + 생수4만", "model": 0, "years": 5, "manage": "self", "cardTier": "300k", "cashGift": 100000, "waterMonthly": 40000 }
+  ]
+}

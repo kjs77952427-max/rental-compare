@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0",
+  "description": "정수기 일시불 vs 렌탈 실총액 비교 데이터. 초기 가격은 전부 0원(검증필요)이며, 공식몰에서 확인한 값만 입력하세요.",
+  "updated_at": null,
+  "models": [
+    {
+      "id": "coway-chp-7211n",
+      "category": "water_purifier",
+      "brand": "코웨이",
+      "model_name": "아이콘 정수기 2 (CHP-7211N)",
+      "type": "냉온정 직수",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "냉수·온수·정수 3WAY 직수형 · 필터 교체 주기와 출수 온도 확인"
+    },
+    {
+      "id": "coway-cp-7211n",
+      "category": "water_purifier",
+      "brand": "코웨이",
+      "model_name": "아이콘 정수기 스탠다드 (CP-7211N)",
+      "type": "냉정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "냉수·정수 2WAY · 온수 기능이 필요 없을 때 비교해 볼 모델"
+    },
+    {
+      "id": "coway-chpi-7400n",
+      "category": "water_purifier",
+      "brand": "코웨이",
+      "model_name": "아이콘 얼음정수기 (CHPI-7400N)",
+      "type": "얼음냉온",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "얼음·냉수·온수 · 제빙 시간·소음과 얼음통 위생 관리 확인"
+    },
+    {
+      "id": "coway-chp-8300r",
+      "category": "water_purifier",
+      "brand": "코웨이",
+      "model_name": "노블 정수기 가로/세로 (CHP-8300R)",
+      "type": "빌트인",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "빌트인 설치형 · 상부장/하부장 시공 가능 여부와 설치비 확인"
+    },
+    {
+      "id": "lg-wd507aw",
+      "category": "water_purifier",
+      "brand": "LG 퓨리케어",
+      "model_name": "오브제컬렉션 정수기 (WD507AW)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "냉수·온수·정수 · 오브제컬렉션 컬러·설치 폭 확인"
+    },
+    {
+      "id": "lg-wd505as",
+      "category": "water_purifier",
+      "brand": "LG 퓨리케어",
+      "model_name": "오브제컬렉션 상하좌우 (WD505AS)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "상하좌우 회전 출수 · 설치 여유 공간과 컬러 선택지 확인"
+    },
+    {
+      "id": "lg-wd721aw",
+      "category": "water_purifier",
+      "brand": "LG 퓨리케어",
+      "model_name": "오브제컬렉션 얼음정수기 (WD721AW)",
+      "type": "얼음냉온",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "얼음·냉수·온수 · 제빙량과 얼음통 관리 방식 확인"
+    },
+    {
+      "id": "lg-wu923as",
+      "category": "water_purifier",
+      "brand": "LG 퓨리케어",
+      "model_name": "듀얼 빌트인 정수기 (WU923AS)",
+      "type": "언더싱크",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "싱크대 하부 설치형 · 설치 공간·배수·전원 조건 확인"
+    },
+    {
+      "id": "skm-wpu-jac104s",
+      "category": "water_purifier",
+      "brand": "SK매직",
+      "model_name": "초소형 직수 정수기 (WPU-JAC104S)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "초소형 직수형 · 좁은 주방·1~2인 가구 설치 검토"
+    },
+    {
+      "id": "skm-wpu-iac405s",
+      "category": "water_purifier",
+      "brand": "SK매직",
+      "model_name": "원코크 얼음물 정수기 (WPU-IAC405S)",
+      "type": "얼음냉온",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "얼음·냉수·온수 · 제빙 성능과 소음 확인"
+    },
+    {
+      "id": "skm-wpu-a1100c",
+      "category": "water_purifier",
+      "brand": "SK매직",
+      "model_name": "스스로 직수 정수기 (WPU-A1100C)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "냉수·온수·정수 직수형 · 자가 살균·필터 관리 방식 확인"
+    },
+    {
+      "id": "skm-wpu-i220c",
+      "category": "water_purifier",
+      "brand": "SK매직",
+      "model_name": "올인원 플러스 직수 (WPU-I220C)",
+      "type": "얼음냉온",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "얼음·냉수·온수 올인원 · 제빙·살균 기능 확인"
+    },
+    {
+      "id": "cuckoo-cp-abs100g",
+      "category": "water_purifier",
+      "brand": "쿠쿠",
+      "model_name": "인스퓨어 스팀 100 끓인물 (CP-ABS100G)",
+      "type": "끓인물",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "100℃ 끓인 물 출수 · 끓임 대기 시간과 전력 소비 확인"
+    },
+    {
+      "id": "cuckoo-cp-ahs100h",
+      "category": "water_purifier",
+      "brand": "쿠쿠",
+      "model_name": "인스퓨어 제로 100 슬림 얼음 (CP-AHS100H)",
+      "type": "얼음끓인",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "끓인 물 + 얼음 · 제빙 시간과 본체 폭 확인"
+    },
+    {
+      "id": "cuckoo-cp-ts100s",
+      "category": "water_purifier",
+      "brand": "쿠쿠",
+      "model_name": "인스퓨어 100도씨 끓인물 (CP-TS100S)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "끓인 물·냉수·정수 · 출수 온도와 필터 교체 주기 확인"
+    },
+    {
+      "id": "cuckoo-cp-ss011w",
+      "category": "water_purifier",
+      "brand": "쿠쿠",
+      "model_name": "인스퓨어 미니 100 (CP-SS011W)",
+      "type": "냉정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "미니 사이즈 · 1~2인 가구·원룸 설치 검토"
+    },
+    {
+      "id": "chungho-wi-60c9560m",
+      "category": "water_purifier",
+      "brand": "청호나이스",
+      "model_name": "뉴아이스트리 얼음정수기 (WI-60C9560M)",
+      "type": "얼음냉온",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "얼음·냉수·온수 · 제빙량과 얼음통 위생 관리 확인"
+    },
+    {
+      "id": "chungho-chp-5351d",
+      "category": "water_purifier",
+      "brand": "청호나이스",
+      "model_name": "에스프레카페 (CHP-5351D)",
+      "type": "커피얼음",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "커피(캡슐) + 얼음·정수 · 캡슐 비용은 별도로 계산 필요"
+    },
+    {
+      "id": "chungho-wp-20c9560n",
+      "category": "water_purifier",
+      "brand": "청호나이스",
+      "model_name": "직수 정수기 Compact (WP-20C9560N)",
+      "type": "냉온정",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "컴팩트 직수형 · 설치 폭과 필터 교체 주기 확인"
+    },
+    {
+      "id": "chungho-chp-5341d",
+      "category": "water_purifier",
+      "brand": "청호나이스",
+      "model_name": "세니타 냉온정수기 (CHP-5341D)",
+      "type": "역삼투압",
+      "verified": false,
+      "price_note": "검증필요",
+      "lump_sum_price": 0,
+      "annual_filter_cost": 0,
+      "rental": {
+        "3y": {
+          "self": 0,
+          "visit": 0
+        },
+        "5y": {
+          "self": 0,
+          "visit": 0
+        },
+        "6y": {
+          "self": 0,
+          "visit": 0
+        }
+      },
+      "affiliate_cards": [
+        {
+          "card_name": "검증필요",
+          "annual_fee": 0,
+          "discount_0": 0,
+          "discount_300k": 0,
+          "discount_700k": 0
+        }
+      ],
+      "links": {
+        "rental_cpa": "https://검증필요",
+        "lump_sum_coupang": "https://검증필요"
+      },
+      "unique_tip": "역삼투압(RO) 방식 · 필터 교체 주기와 폐수량 확인"
+    }
+  ]
+}

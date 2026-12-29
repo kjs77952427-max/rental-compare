@@ -1,0 +1,387 @@
+{
+  "schema": "rental-blog-post-payload/1.0",
+  "generated_at": "2026-12-29T20:58:58+09:00",
+  "date": "2026-12-29",
+  "template": "A",
+  "template_name": "일시불 비교형",
+  "title": "테스트브랜드 샘플 정수기 (TST-100) 일시불 vs 5년 렌탈 실총액 비교 | 필터비·사은품 포함",
+  "tags": [
+    "일시불렌탈총액비교",
+    "정수기일시불가격",
+    "테스트브랜드샘플정수기",
+    "테스트브랜드샘플정수기렌탈",
+    "샘플정수기렌탈",
+    "샘플정수기일시불",
+    "테스트브랜드정수기",
+    "테스트브랜드정수기렌탈",
+    "정수기렌탈",
+    "정수기일시불",
+    "정수기렌탈비용",
+    "일시불렌탈비교",
+    "정수기필터비용",
+    "정수기렌탈총액",
+    "정수기유지비"
+  ],
+  "images": [
+    "card_sample-test-purifier_A.png"
+  ],
+  "image_file": "card_sample-test-purifier_A.png",
+  "disclosure_top": "※ 표시·광고 고지(경제적 이해관계): 이 글은 「표시·광고의 공정화에 관한 법률」상 경제적 이해관계가 있는 제휴(CPA·쿠팡 파트너스) 링크를 포함하고 있으며, 구매·상담 시 일정 수수료를 받을 수 있습니다. 가격·혜택은 게시 시점 기준이며 실제 조건은 공식몰·상담에서 확인하세요.",
+  "webapp_link": "https://rental-demo.vercel.app?model=sample-test-purifier&years=5&manage=visit&card=0&gift=100000&water=40000",
+  "link_count": 1,
+  "disclaimer": "※ 이 글의 금액은 공개된 조건을 바탕으로 자동 계산한 참고용 금액이며, 실제 계약 조건·프로모션·설치 환경·부가세에 따라 달라질 수 있습니다. 구매·계약 결정은 공식몰과 계약서에서 최종 확인하세요. (이 글은 공식몰 가격 검증 전 샘플 데이터로 계산되었습니다.)",
+  "model": {
+    "id": "sample-test-purifier",
+    "category": "water_purifier",
+    "brand": "테스트브랜드",
+    "model_name": "샘플 정수기 (TST-100)",
+    "type": "냉온정 직수",
+    "verified": false,
+    "price_note": "검증필요",
+    "unique_tip": "테스트용 가상 모델 · 실제 가격 아님"
+  },
+  "conditions": {
+    "years": 5,
+    "manage": "visit",
+    "manage_label": "방문관리",
+    "card_tier": "0",
+    "card_tier_label": "미사용·실적미달(0원)",
+    "cash_gift": 100000,
+    "water_monthly": 40000
+  },
+  "precalc": {
+    "years": 5,
+    "months": 60,
+    "manage_type": "visit",
+    "card_tier": "0",
+    "cash_gift": 100000,
+    "water_monthly": 40000,
+    "lump_sum_price": 890000,
+    "annual_filter_cost": 140000,
+    "monthly_fee": 35000,
+    "monthly_discount": 0,
+    "annual_fee": 20000,
+    "annual_fee_total": 0,
+    "net_monthly_rental": 35000,
+    "card_discount_applied_total": 0,
+    "total_lump_sum": 1590000,
+    "total_rental_base": 2000000,
+    "total_rental_with_card": 2000000,
+    "break_even_months": 34,
+    "winner": "lump_sum",
+    "diff": 410000,
+    "water_total": 2400000,
+    "lump_sum_saving_vs_water": 810000,
+    "rental_saving_vs_water": 400000,
+    "has_price_data": true
+  },
+  "precalc_card_matrix": [
+    {
+      "years": 5,
+      "months": 60,
+      "manage_type": "visit",
+      "card_tier": "0",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 35000,
+      "monthly_discount": 0,
+      "annual_fee": 20000,
+      "annual_fee_total": 0,
+      "net_monthly_rental": 35000,
+      "card_discount_applied_total": 0,
+      "total_lump_sum": 1590000,
+      "total_rental_base": 2000000,
+      "total_rental_with_card": 2000000,
+      "break_even_months": 34,
+      "winner": "lump_sum",
+      "diff": 410000,
+      "water_total": 2400000,
+      "lump_sum_saving_vs_water": 810000,
+      "rental_saving_vs_water": 400000,
+      "has_price_data": true,
+      "tierKey": "0"
+    },
+    {
+      "years": 5,
+      "months": 60,
+      "manage_type": "visit",
+      "card_tier": "300k",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 35000,
+      "monthly_discount": 15000,
+      "annual_fee": 20000,
+      "annual_fee_total": 100000,
+      "net_monthly_rental": 20000,
+      "card_discount_applied_total": 900000,
+      "total_lump_sum": 1590000,
+      "total_rental_base": 2000000,
+      "total_rental_with_card": 1200000,
+      "break_even_months": 95,
+      "winner": "rental",
+      "diff": 390000,
+      "water_total": 2400000,
+      "lump_sum_saving_vs_water": 810000,
+      "rental_saving_vs_water": 1200000,
+      "has_price_data": true,
+      "tierKey": "300k"
+    },
+    {
+      "years": 5,
+      "months": 60,
+      "manage_type": "visit",
+      "card_tier": "700k",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 35000,
+      "monthly_discount": 25000,
+      "annual_fee": 20000,
+      "annual_fee_total": 100000,
+      "net_monthly_rental": 10000,
+      "card_discount_applied_total": 1500000,
+      "total_lump_sum": 1590000,
+      "total_rental_base": 2000000,
+      "total_rental_with_card": 600000,
+      "break_even_months": null,
+      "winner": "rental",
+      "diff": 990000,
+      "water_total": 2400000,
+      "lump_sum_saving_vs_water": 810000,
+      "rental_saving_vs_water": 1800000,
+      "has_price_data": true,
+      "tierKey": "700k"
+    }
+  ],
+  "precalc_years_matrix": [
+    {
+      "years": 3,
+      "months": 36,
+      "manage_type": "visit",
+      "card_tier": "0",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 39000,
+      "monthly_discount": 0,
+      "annual_fee": 20000,
+      "annual_fee_total": 0,
+      "net_monthly_rental": 39000,
+      "card_discount_applied_total": 0,
+      "total_lump_sum": 1310000,
+      "total_rental_base": 1304000,
+      "total_rental_with_card": 1304000,
+      "break_even_months": 29,
+      "winner": "rental",
+      "diff": 6000,
+      "water_total": 1440000,
+      "lump_sum_saving_vs_water": 130000,
+      "rental_saving_vs_water": 136000,
+      "has_price_data": true,
+      "tierKey": "3y"
+    },
+    {
+      "years": 5,
+      "months": 60,
+      "manage_type": "visit",
+      "card_tier": "0",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 35000,
+      "monthly_discount": 0,
+      "annual_fee": 20000,
+      "annual_fee_total": 0,
+      "net_monthly_rental": 35000,
+      "card_discount_applied_total": 0,
+      "total_lump_sum": 1590000,
+      "total_rental_base": 2000000,
+      "total_rental_with_card": 2000000,
+      "break_even_months": 34,
+      "winner": "lump_sum",
+      "diff": 410000,
+      "water_total": 2400000,
+      "lump_sum_saving_vs_water": 810000,
+      "rental_saving_vs_water": 400000,
+      "has_price_data": true,
+      "tierKey": "5y"
+    },
+    {
+      "years": 6,
+      "months": 72,
+      "manage_type": "visit",
+      "card_tier": "0",
+      "cash_gift": 100000,
+      "water_monthly": 40000,
+      "lump_sum_price": 890000,
+      "annual_filter_cost": 140000,
+      "monthly_fee": 33000,
+      "monthly_discount": 0,
+      "annual_fee": 20000,
+      "annual_fee_total": 0,
+      "net_monthly_rental": 33000,
+      "card_discount_applied_total": 0,
+      "total_lump_sum": 1730000,
+      "total_rental_base": 2276000,
+      "total_rental_with_card": 2276000,
+      "break_even_months": 38,
+      "winner": "lump_sum",
+      "diff": 546000,
+      "water_total": 2880000,
+      "lump_sum_saving_vs_water": 1150000,
+      "rental_saving_vs_water": 604000,
+      "has_price_data": true,
+      "tierKey": "6y"
+    }
+  ],
+  "sections": [
+    {
+      "type": "paragraph",
+      "text": "※ 표시·광고 고지(경제적 이해관계): 이 글은 「표시·광고의 공정화에 관한 법률」상 경제적 이해관계가 있는 제휴(CPA·쿠팡 파트너스) 링크를 포함하고 있으며, 구매·상담 시 일정 수수료를 받을 수 있습니다. 가격·혜택은 게시 시점 기준이며 실제 조건은 공식몰·상담에서 확인하세요."
+    },
+    {
+      "type": "paragraph",
+      "text": "테스트브랜드 샘플 정수기 (TST-100), 냉온정 직수 모델을 일시불로 살지, 5년 렌탈로 갈지 고민하는 분이 많습니다. 렌탈은 월 납입액만 보면 부담이 작아 보이지만, 약정기간 동안 내는 렌탈료에 제휴카드 연회비와 필터·방문관리 비용, 현금 사은품까지 더하면 결론이 달라집니다. 이 글에서는 5년 약정 · 방문관리 · 카드 미사용 · 현금 사은품 100,000원 · 생수 월 40,000원 조건으로 일시불 총액과 렌탈 총액을 나란히 계산했습니다."
+    },
+    {
+      "type": "image",
+      "file": "card_sample-test-purifier_A.png",
+      "alt": "테스트브랜드 샘플 정수기 (TST-100) 일시불 vs 렌탈 총액 비교표"
+    },
+    {
+      "type": "heading",
+      "text": "5년 실총액 한눈에 보기"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "구분",
+        "계산 내역",
+        "금액"
+      ],
+      "rows": [
+        [
+          "일시불 총액",
+          "일시불가 890,000원 + 필터 유지비 140,000원×5년",
+          "1,590,000원"
+        ],
+        [
+          "렌탈 총액",
+          "월 렌탈료 35,000원 × 60개월 − 사은품 100,000원",
+          "2,000,000원"
+        ],
+        [
+          "차액",
+          "렌탈 총액 − 일시불 총액",
+          "410,000원 · 일시불이 410,000원 저렴"
+        ],
+        [
+          "손익분기점",
+          "일시불 초기 지출을 렌탈 순부담 차액으로 따라잡는 시점",
+          "약 2년 10개월 (34개월) 후"
+        ]
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "결론부터 말하면, 5년 약정 · 방문관리 · 카드 미사용 조건에서는 일시불이 유리합니다. 일시불 총액은 1,590,000원, 렌탈 총액은 2,000,000원으로 일시불이 410,000원 더 저렴합니다."
+    },
+    {
+      "type": "heading",
+      "text": "약정기간을 3년·5년·6년으로 바꾸면?"
+    },
+    {
+      "type": "paragraph",
+      "text": "같은 카드 미사용·방문관리·현금 사은품 100,000원 조건에서 약정기간만 바꿔 계산한 표입니다. 일시불 총액은 약정기간에 맞춰 필터 유지비를 더한 값입니다."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "약정",
+        "월 렌탈료",
+        "렌탈 총액",
+        "일시불 총액",
+        "차이"
+      ],
+      "rows": [
+        [
+          "3년",
+          "39,000원/월",
+          "1,304,000원",
+          "1,310,000원",
+          "렌탈이 6,000원 저렴"
+        ],
+        [
+          "5년",
+          "35,000원/월",
+          "2,000,000원",
+          "1,590,000원",
+          "일시불이 410,000원 저렴"
+        ],
+        [
+          "6년",
+          "33,000원/월",
+          "2,276,000원",
+          "1,730,000원",
+          "일시불이 546,000원 저렴"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "어떤 경우 렌탈, 어떤 경우 일시불?"
+    },
+    {
+      "type": "paragraph",
+      "text": "총액만 보면 답이 갈리지만, 실제 선택은 생활 방식에 따라 달라집니다. 초기 목돈을 아끼고 방문 점검을 원하면 렌탈, 같은 모델을 오래 쓸 계획이면 일시불이 편합니다."
+    },
+    {
+      "type": "checkpoint",
+      "title": "선택 가이드",
+      "items": [
+        "렌탈이 유리한 경우: 초기 목돈 부담이 적고 방문관리·AS를 받으며 쓰고 싶을 때. 단, 약정기간 중 해지하면 위약금이 생깁니다.",
+        "일시불이 유리한 경우: 장기간 같은 모델을 쓸 계획이거나 카드 실적을 채우기 어려울 때. 필터 교체와 고장 대응은 직접 해야 합니다.",
+        "이 모델의 특징: 테스트용 가상 모델 · 실제 가격 아님"
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "계약 전 체크리스트",
+      "items": [
+        "제휴카드 전월 실적을 매달 채울 수 있는지 (못 채우면 할인 0원으로 다시 계산)",
+        "카드 연회비와 할인 한도 — 할인 총액보다 연회비가 크면 카드가 오히려 손해",
+        "현금 사은품 지급 조건과 중도해지 시 반환 조건",
+        "필터 교체 주기·비용과 자가관리 가능 여부",
+        "약정기간 중 이사·해지 계획과 위약금 조항"
+      ]
+    },
+    {
+      "type": "checkpoint",
+      "title": "내 조건으로 30초 만에 계산해 보기",
+      "items": [
+        "정수기 일시불 vs 렌탈 실총액 계산기 → https://rental-demo.vercel.app?model=sample-test-purifier&years=5&manage=visit&card=0&gift=100000&water=40000",
+        "약정기간·자가/방문·카드 실적·현금 사은품·생수 지출을 바꿔 내 조건 그대로 비교할 수 있습니다. (로그인·개인정보 입력 없음)"
+      ]
+    },
+    {
+      "type": "disclaimer",
+      "text": "※ 이 글의 금액은 공개된 조건을 바탕으로 자동 계산한 참고용 금액이며, 실제 계약 조건·프로모션·설치 환경·부가세에 따라 달라질 수 있습니다. 구매·계약 결정은 공식몰과 계약서에서 최종 확인하세요. (이 글은 공식몰 가격 검증 전 샘플 데이터로 계산되었습니다.)"
+    }
+  ],
+  "meta": {
+    "verified": false,
+    "sample_label": "SAMPLE · 테스트용 가상 가격",
+    "publish_ready": false,
+    "warnings": [
+      "미검증 모델(verified=false)입니다 — 공식몰 확인 후 verified=true로 바꾸세요. PNG·본문에 '검증 전' 안내가 들어갑니다."
+    ],
+    "note": "sections 는 blog-autopost post.json 형식과 호환됩니다(paragraph/heading/table/checkpoint/image/quote/disclaimer)."
+  }
+}
