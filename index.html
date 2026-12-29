@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="정수기 일시불 구매와 렌탈의 실총액을 비교하는 무료 계산기. 필터비·제휴카드 연회비·현금 사은품·생수값까지 한 번에. 서버·로그인·개인정보 수집 없음.">
+  <meta name="description" content="정수기 일시불 구매와 렌탈의 실총액을 제조사 공식몰 가격 기준으로 비교하는 무료 계산기. 약정·관리방식·제휴카드·사은품·생수까지 한 번에. 서버·로그인·개인정보 수집 없음.">
   <meta name="theme-color" content="#F5F7FA">
-  <title>정수기 일시불 vs 렌탈 실총액 비교기</title>
+  <title>살림계산기 · 정수기 일시불 vs 렌탈 실총액 비교</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231B64DA'/%3E%3Cpath d='M50 18c14 16 26 30 26 45a26 26 0 1 1-52 0c0-15 12-29 26-45Z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -19,12 +19,18 @@
           <span class="logo" aria-hidden="true">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.2 3.5 6 6.9 6 10.4a6 6 0 1 1-12 0c0-3.5 2.8-6.9 6-10.4Z" fill="currentColor"/><path d="M9.3 14.3a2.9 2.9 0 0 0 2.5 2.7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85" fill="none"/></svg>
           </span>
-          <span class="brand-name">정수기 렌탈 비교</span>
+          <span class="brand-name">살림계산기 <span class="brand-dot" aria-hidden="true">·</span> 정수기 실총액 비교</span>
         </div>
-        <span class="status-chip" id="dataStatus"></span>
+        <div class="header-chips">
+          <span class="admin-chip" id="adminChip" hidden>테스트 모드</span>
+          <span class="trust-chip" id="trustChip">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            공식몰 기준 2026.12
+          </span>
+        </div>
       </div>
-      <h1>일시불 vs 렌탈<br><span class="accent">진짜 총액</span>을 비교하세요</h1>
-      <p class="header-sub">렌탈료·필터비·제휴카드 연회비·사은품까지 전부 더한 실총액</p>
+      <h1>일시불 vs 렌탈, <span class="accent">실총액</span> 비교</h1>
+      <p class="header-sub">필터비·제휴카드 연회비·사은품까지 더한 약정기간 총액</p>
     </header>
 
     <div id="loadError" class="banner banner-error" hidden role="alert">
@@ -44,14 +50,15 @@
 
     <main id="appMain">
       <!-- 1. 모델 선택 -->
-      <section class="card" aria-labelledby="h-model">
+      <section class="card model-card" aria-labelledby="h-model">
         <div class="step">
           <span class="step-no" aria-hidden="true">1</span>
           <h2 id="h-model">모델 선택</h2>
+          <span class="step-hint">인기 모델 바로 선택</span>
         </div>
-        <div class="chips" id="brandChips" role="group" aria-label="브랜드 선택"></div>
-        <label class="field-label select-label" for="modelSelect">모델</label>
+        <div class="chips" id="quickChips" role="group" aria-label="인기 모델 빠른 선택"></div>
         <div class="select-wrap">
+          <label class="sr-only" for="modelSelect">모델 선택</label>
           <select id="modelSelect" class="select"></select>
         </div>
         <div class="model-info">
@@ -65,15 +72,30 @@
         </div>
       </section>
 
-      <!-- 2. 조건 -->
-      <section class="card" aria-labelledby="h-cond">
+      <!-- 2. 결과 히어로 (모델 선택 바로 아래 · 첫 화면 최상단) -->
+      <section class="verdict" id="verdictCard" aria-live="polite" aria-labelledby="verdictKicker">
+        <div class="verdict-top">
+          <span class="verdict-badge is-neutral" id="verdictBadge">계산 중…</span>
+          <span class="verdict-sample" id="verdictSample" hidden>샘플 계산</span>
+        </div>
+        <p class="verdict-kicker" id="verdictKicker"></p>
+        <p class="verdict-line" id="verdictLine"></p>
+        <p class="verdict-diff" id="verdictDiff"></p>
+        <div class="bars" id="bars"></div>
+        <div class="cta-stack" id="ctaStack"></div>
+        <p class="cta-note">※ 일부 상품 링크는 제휴(CPA · 쿠팡 파트너스) 링크로, 상담·구매 시 일정 수수료를 받을 수 있습니다. 가격·혜택은 공식몰에서 확인하세요.</p>
+      </section>
+
+      <!-- 3. 조건 조절 -->
+      <section class="card cond-card" id="condCard" aria-labelledby="h-cond">
         <div class="step">
           <span class="step-no" aria-hidden="true">2</span>
-          <h2 id="h-cond">비교 조건</h2>
+          <h2 id="h-cond">조건 조절</h2>
+          <span class="step-hint">바꾸면 위 결과가 바로 바뀝니다</span>
         </div>
 
         <div class="field">
-          <div class="field-head"><span class="field-label">약정기간</span></div>
+          <div class="field-head"><span class="field-label">약정기간</span><span class="field-hint-inline" id="yearsHint"></span></div>
           <div class="seg" id="yearsSeg" role="group" aria-label="약정기간"></div>
         </div>
 
@@ -126,10 +148,10 @@
           <p class="field-hint">약정기간 동안 생수 구매에 쓰는 돈을 참고선으로 함께 비교합니다.</p>
         </div>
 
-        <details class="test-input" id="testInputDetails">
+        <details class="test-input" id="testInputDetails" hidden>
           <summary><span class="test-title">🧪 테스트 입력</span><small>임시 가격으로 계산해 보기 · 저장·전송되지 않음</small></summary>
           <div class="test-body">
-            <p class="test-notice">아래 값은 이 화면에서만 쓰는 임시 숫자입니다. <code>rental_models.json</code> 파일은 바뀌지 않아요.</p>
+            <p class="test-notice">아래 값은 이 화면에서만 쓰는 임시 숫자입니다. <code>rental_models.json</code> 파일은 바뀌지 않아요. (관리자 모드 <code>?test=1</code>)</p>
             <div class="test-grid">
               <label>일시불 구매가 (원)
                 <input type="number" class="input" id="tLump" min="0" step="1000" inputmode="numeric" placeholder="예: 890000">
@@ -155,20 +177,6 @@
             </div>
           </div>
         </details>
-      </section>
-
-      <!-- 3. 결과 히어로 + 양방향 CTA -->
-      <section class="verdict" id="verdictCard" aria-live="polite">
-        <div class="verdict-top">
-          <span class="verdict-badge is-neutral" id="verdictBadge">계산 중…</span>
-          <span class="verdict-sample" id="verdictSample" hidden>샘플 계산</span>
-        </div>
-        <p class="verdict-kicker" id="verdictKicker"></p>
-        <p class="verdict-line" id="verdictLine"></p>
-        <p class="verdict-diff" id="verdictDiff"></p>
-        <div class="bars" id="bars"></div>
-        <div class="cta-stack" id="ctaStack"></div>
-        <p class="cta-note">상품 링크는 제휴(CPA · 쿠팡 파트너스) 링크이며, 상담·구매 시 일정 수수료를 받을 수 있습니다. 가격·혜택은 공식몰에서 확인하세요.</p>
       </section>
 
       <!-- 4. 상세 계산 내역 -->
@@ -208,12 +216,27 @@
         <h2 id="h-warn"><span class="warn-mark" aria-hidden="true">!</span>계약 전 꼭 확인하세요</h2>
         <ul class="warn-list" id="warnList"></ul>
       </section>
+
+      <!-- 7. 공식몰 기준 출처 · 제휴 고지 -->
+      <section class="card source-card" id="sourceCard" aria-labelledby="h-source">
+        <h2 id="h-source">공식몰 기준 출처</h2>
+        <p class="source-meta" id="sourceMeta"></p>
+        <div class="source-current" id="sourceCurrent"></div>
+        <details class="source-all" id="sourceAll">
+          <summary>전체 모델 출처 보기 <span class="source-all-count" id="sourceAllCount"></span></summary>
+          <ul class="source-list" id="sourceList"></ul>
+        </details>
+        <div class="disclosure" id="affiliateDisclosure">
+          <b>제휴 고지</b>
+          <p>이 사이트의 일부 상품 링크는 제휴(CPA·쿠팡 파트너스) 링크이며, 해당 링크를 통한 상담·구매가 이뤄질 경우 운영자에게 일정 수수료가 지급될 수 있습니다. 수수료 여부는 표시 가격에 영향을 주지 않으며, 가격·혜택은 제조사 공식몰 공개 정보를 기준으로 합니다. 실제 계약 조건은 공식몰·상담에서 확인하세요.</p>
+        </div>
+      </section>
     </main>
 
     <footer class="app-footer">
-      <p>이 계산기는 공개된 가격을 바탕으로 한 <b>참고용</b> 도구입니다. 실제 계약 조건·설치 환경·프로모션·부가세에 따라 금액이 달라질 수 있습니다.</p>
+      <p>이 계산기는 제조사 공식몰 공개 가격을 바탕으로 한 <b>참고용</b> 도구입니다. 실제 계약 조건·설치 환경·프로모션·부가세에 따라 금액이 달라질 수 있습니다.</p>
       <p>입력한 값은 브라우저 안에서만 계산되며 서버·로그인·저장·개인정보 수집이 없습니다.</p>
-      <p class="footer-meta" id="footerMeta"></p>
+      <p class="footer-meta" id="footerMeta" hidden></p>
     </footer>
   </div>
 

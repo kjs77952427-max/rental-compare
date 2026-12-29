@@ -1,8 +1,11 @@
 /* ============================================================
- * 정수기 일시불 vs 렌탈 실총액 비교기 — UI 로직
+ * 살림계산기 · 정수기 일시불 vs 렌탈 실총액 비교기 — UI 로직
  * · 순수 정적: 서버·DB·로그인·개인정보 수집 없음
  * · 데이터: 같은 폴더의 rental_models.json (fetch)
  * · 계산: calc.js (window.RentalCalc) — Python 선계산과 동일 공식
+ * · 일반 방문자 화면에는 공식몰 확인(verified:true) 모델 10종만 노출
+ *   ?all=1   → 전체 20종(미확인 포함) 노출
+ *   ?test=1 / ?admin=1 → 테스트 입력 아코디언·미검증 배너·개발 메타 표시
  * ============================================================ */
 (function () {
   'use strict';
@@ -11,6 +14,14 @@
   function $(id) { return document.getElementById(id); }
 
   var TEST_INPUT_IDS = ['tLump', 'tFilter', 'tFee', 'tCardFee', 'tD300', 'tD700'];
+
+  // 인기 모델 빠른 선택 칩 (공식몰 확인 모델일 때만 표시)
+  var POPULAR_MODELS = [
+    { id: 'coway-chp-7211n', label: '아이콘2' },
+    { id: 'coway-chpi-7400n', label: '아이콘얼음' },
+    { id: 'lg-wu923as', label: 'LG듀얼' },
+    { id: 'cuckoo-cp-abs100g', label: '쿠쿠끓인물' },
+  ];
 
   var state = {
     data: null,
@@ -24,6 +35,9 @@
     waterKey: 'none',   // 'none' | 'small' | 'family' | 'custom'
     waterDirect: 0,
     override: emptyOverride(),
+    testMode: false,    // ?test=1 | ?admin=1
+    modeParam: null,    // 'test' | 'admin' | null
+    showAll: false,     // ?all=1
   };
 
   function emptyOverride() {
@@ -51,11 +65,33 @@
 
   function currentFeeKey() { return state.years + 'y_' + state.manage; }
 
+  /** 기본 노출 모델 목록 — 일반 방문자에게는 verified:true 만 (?all=1 이면 전체) */
+  function listedModels() {
+    if (state.showAll) return state.models;
+    var v = state.models.filter(function (m) { return m.verified === true; });
+    return v.length ? v : state.models;
+  }
+
   function getBaseModel() {
     for (var i = 0; i < state.models.length; i++) {
       if (state.models[i].id === state.modelId) return state.models[i];
     }
-    return state.models[0];
+    var listed = listedModels();
+    return listed[0] || state.models[0];
+  }
+
+  /** price_note 안의 공식몰 URL·확인일·가격 메모 분리 */
+  function parsePriceNote(note) {
+    var text = String(note || '');
+    var urlMatch = text.match(/https?:\/\/[^\s·]+/);
+    var url = urlMatch ? urlMatch[0].replace(/[),.]+$/, '') : null;
+    var detail = text
+      .replace(/^공식몰\s*확인\s*\([^)]*\)\s*·?\s*/, '')
+      .replace(/출처:[^·]*·?/, '')
+      .replace(/^[\s·]+|[\s·]+$/g, '')
+      .replace(/\s*·\s*·\s*/g, ' · ');
+    if (detail === '검증필요') detail = '';
+    return { url: url, detail: detail };
   }
 
   /** 기본 모델을 복사한 뒤 '테스트 입력' 값을 덮어쓴 계산용 모델 */
@@ -120,6 +156,10 @@
   // ──────────────────────────────────────────────────────────
   function applyQuery() {
     var p = new URLSearchParams(window.location.search);
+    if (p.get('admin') === '1') { state.testMode = true; state.modeParam = 'admin'; }
+    else if (p.get('test') === '1') { state.testMode = true; state.modeParam = 'test'; }
+    if (p.get('all') === '1') state.showAll = true;
+
     if (p.has('model')) state.modelId = p.get('model');
     if (p.has('years') && RC.YEARS.indexOf(Number(p.get('years'))) >= 0) state.years = Number(p.get('years'));
     if (p.has('manage') && RC.MANAGE_TYPES.indexOf(p.get('manage')) >= 0) state.manage = p.get('manage');
@@ -149,6 +189,9 @@
       if (state.cashGift > 0) p.set('gift', String(state.cashGift));
       if (state.waterKey === 'custom' && state.waterDirect > 0) p.set('water', String(state.waterDirect));
       else if (state.waterKey === 'small' || state.waterKey === 'family') p.set('waterPreset', state.waterKey);
+      if (state.showAll) p.set('all', '1');
+      if (state.modeParam === 'admin') p.set('admin', '1');
+      else if (state.modeParam === 'test') p.set('test', '1');
       window.history.replaceState(null, '', window.location.pathname + '?' + p.toString());
     } catch (e) { /* file:// 등에서 실패해도 무시 */ }
   }
@@ -163,10 +206,18 @@
       state.data = data;
       state.models = models;
       applyQuery();
-      if (!state.models.some(function (m) { return m.id === state.modelId; })) state.modelId = state.models[0].id;
+
+      // 개발자용 UI는 ?test=1 / ?admin=1 일 때만
+      document.body.classList.toggle('is-test-mode', state.testMode);
+      $('testInputDetails').hidden = !state.testMode;
+      $('footerMeta').hidden = !state.testMode;
+      $('adminChip').hidden = !state.testMode;
+
+      var listed = listedModels();
+      if (!listed.some(function (m) { return m.id === state.modelId; })) state.modelId = listed[0].id;
 
       buildModelSelect();
-      buildBrandChips();
+      buildQuickChips();
       buildSegments();
       bindEvents();
       syncControlValues();
@@ -184,44 +235,46 @@
   // ──────────────────────────────────────────────────────────
   // 정적 컨트롤 생성
   // ──────────────────────────────────────────────────────────
-  function brandsInOrder() {
+  function brandsInOrder(models) {
     var out = [];
-    state.models.forEach(function (m) { if (out.indexOf(m.brand) < 0) out.push(m.brand); });
+    models.forEach(function (m) { if (out.indexOf(m.brand) < 0) out.push(m.brand); });
     return out;
   }
 
   function buildModelSelect() {
     var sel = $('modelSelect');
+    var listed = listedModels();
     sel.textContent = '';
+    var brands = brandsInOrder(listed);
     var groups = {};
-    brandsInOrder().forEach(function (b) { groups[b] = []; });
-    state.models.forEach(function (m) { groups[m.brand].push(m); });
-    brandsInOrder().forEach(function (brand) {
+    brands.forEach(function (b) { groups[b] = []; });
+    listed.forEach(function (m) { groups[m.brand].push(m); });
+    brands.forEach(function (brand) {
       var og = document.createElement('optgroup');
       og.label = brand;
       groups[brand].forEach(function (m) {
         var opt = document.createElement('option');
         opt.value = m.id;
-        opt.textContent = m.model_name;
+        opt.textContent = m.model_name + (m.verified === true ? '' : ' · 가격 확인 전');
         og.appendChild(opt);
       });
       sel.appendChild(og);
     });
   }
 
-  function buildBrandChips() {
-    var wrap = $('brandChips');
+  function buildQuickChips() {
+    var wrap = $('quickChips');
     wrap.textContent = '';
-    brandsInOrder().forEach(function (brand) {
+    var listed = listedModels();
+    POPULAR_MODELS.forEach(function (item) {
+      var model = listed.filter(function (m) { return m.id === item.id; })[0];
+      if (!model) return;
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chip';
-      btn.dataset.brand = brand;
-      btn.textContent = brand;
-      btn.addEventListener('click', function () {
-        var first = state.models.filter(function (m) { return m.brand === brand; })[0];
-        if (first) selectModel(first.id);
-      });
+      btn.className = 'chip chip-quick';
+      btn.dataset.modelId = model.id;
+      btn.textContent = item.label;
+      btn.addEventListener('click', function () { selectModel(model.id); });
       wrap.appendChild(btn);
     });
   }
@@ -343,6 +396,7 @@
 
     $('openTestInput').addEventListener('click', function () {
       var details = $('testInputDetails');
+      if (details.hidden) return;
       details.open = true;
       details.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -368,6 +422,10 @@
     state.modelId = id;
     resetOverride();
     render();
+    var sel = $('modelSelect');
+    if (sel.scrollIntoView && window.scrollY > 0) {
+      // 모델을 바꾼 뒤 결과가 첫 화면 안에 있으니 스크롤은 건드리지 않음
+    }
   }
 
   /** input 요소들의 현재 state 반영 (모델 변경 시 테스트 입력은 비움) */
@@ -389,30 +447,39 @@
     var res = RC.calcComparison(model, opts);
     var incomplete = !res.hasPriceData;
     var overrideOn = overrideInUse();
+    var feeOverridden = state.override.fee !== null && state.override.feeKey === currentFeeKey();
+    // 일시불가는 있는데 선택한 약정·관리 조건의 렌탈 요금이 0원(공식몰 미운영)인 경우
+    var noRental = !incomplete && res.monthlyFee === 0 && res.lumpSumPrice > 0 && !feeOverridden;
 
     renderControls(base);
     var cs = $('condSummary');
     if (cs) cs.textContent = conditionSummary(res);
     renderBanner(base, overrideOn);
-    renderVerdict(base, res, incomplete, overrideOn);
-    renderCTA(base, res, incomplete);
-    renderBars(res, incomplete);
-    renderDetailTable(res);
-    renderBreakEven(res, incomplete);
-    renderWaterLine(res, incomplete);
-    renderCardMatrix(model, res, incomplete);
-    renderWarnings(base, res, model, incomplete, overrideOn);
+    renderVerdict(base, res, incomplete, overrideOn, noRental);
+    renderCTA(base, res, incomplete, noRental);
+    renderBars(res, incomplete, noRental);
+    renderDetailTable(res, noRental);
+    renderBreakEven(res, incomplete, noRental);
+    renderWaterLine(res, incomplete, noRental);
+    renderCardMatrix(model, res, incomplete, noRental);
+    renderWarnings(base, res, model, incomplete, overrideOn, noRental);
+    renderSource(base);
     renderFooter(base);
 
     syncUrl();
+  }
+
+  function setSegSmall(container, value, text) {
+    var btn = container.querySelector('button[data-value="' + value + '"] small');
+    if (btn) btn.textContent = text;
   }
 
   function renderControls(base) {
     var sel = $('modelSelect');
     if (sel.value !== base.id) sel.value = base.id;
 
-    Array.prototype.forEach.call($('brandChips').children, function (chip) {
-      chip.setAttribute('aria-pressed', chip.dataset.brand === base.brand ? 'true' : 'false');
+    Array.prototype.forEach.call($('quickChips').children, function (chip) {
+      chip.setAttribute('aria-pressed', chip.dataset.modelId === base.id ? 'true' : 'false');
     });
 
     function setPressed(segId, value) {
@@ -424,6 +491,35 @@
     setPressed('manageSeg', state.manage);
     setPressed('cardTierSeg', state.cardTier);
     setPressed('waterSeg', state.waterKey);
+
+    // 약정·관리방식 중 공식몰에 없는(0원) 조합 표시
+    var rental = base.rental || {};
+    var anyYearFee = RC.YEARS.some(function (y) {
+      var row = rental[y + 'y'] || {};
+      return RC.toNonNegInt(row.self) + RC.toNonNegInt(row.visit) > 0;
+    });
+    RC.YEARS.forEach(function (y) {
+      var row = rental[y + 'y'] || {};
+      var none = base.verified === true && anyYearFee && (RC.toNonNegInt(row.self) + RC.toNonNegInt(row.visit)) === 0;
+      var btn = $('yearsSeg').querySelector('button[data-value="' + y + '"]');
+      if (btn) btn.classList.toggle('is-unavailable', none);
+      setSegSmall($('yearsSeg'), String(y), none ? '미운영' : (y * 12) + '개월');
+    });
+    var curRow = rental[state.years + 'y'] || {};
+    var curTotal = RC.toNonNegInt(curRow.self) + RC.toNonNegInt(curRow.visit);
+    RC.MANAGE_TYPES.forEach(function (mt) {
+      var orig = mt === 'self' ? '필터 직접 교체' : '기사 정기 방문';
+      var none = base.verified === true && curTotal > 0 && RC.toNonNegInt(curRow[mt]) === 0;
+      var btn = $('manageSeg').querySelector('button[data-value="' + mt + '"]');
+      if (btn) btn.classList.toggle('is-unavailable', none);
+      setSegSmall($('manageSeg'), mt, none ? '미운영' : orig);
+    });
+
+    var yh = $('yearsHint');
+    if (yh) yh.textContent = (base.verified === true && anyYearFee && RC.YEARS.some(function (y) {
+      var row = rental[y + 'y'] || {};
+      return (RC.toNonNegInt(row.self) + RC.toNonNegInt(row.visit)) === 0;
+    })) ? '일부 약정 미운영' : '';
 
     $('cardMissed').checked = state.cardMissed;
     $('cashGift').value = String(state.cashGift);
@@ -442,25 +538,28 @@
     $('modelType').textContent = base.type || '유형 미입력';
     var ver = $('modelVerified');
     if (base.verified === true) {
-      ver.textContent = '가격 검증 완료';
+      ver.textContent = '공식몰 확인';
       ver.className = 'pill pill-verified';
     } else {
-      ver.textContent = '가격 검증 전 · 샘플';
+      ver.textContent = '가격 확인 전';
       ver.className = 'pill pill-unverified';
     }
     $('modelName').textContent = base.model_name;
-    $('modelTip').textContent = base.unique_tip ? '💡 ' + base.unique_tip : '';
-
-    var verifiedCount = state.models.filter(function (m) { return m.verified === true; }).length;
-    $('dataStatus').textContent = '가격 검증 ' + verifiedCount + ' / ' + state.models.length;
+    $('modelTip').textContent = base.unique_tip ? base.unique_tip : '';
 
     // 카드 실적 힌트
     var hint = $('cardTierHint');
+    var cards = base.affiliate_cards || [];
+    var cardData = cards[0] || {};
+    var hasCardData = RC.toNonNegInt(cardData.annual_fee) > 0 || RC.toNonNegInt(cardData.discount_300k) > 0 || RC.toNonNegInt(cardData.discount_700k) > 0;
     if (state.cardMissed && state.cardTier !== '0') {
       hint.textContent = '실적 미달 스위치 ON → 0원 기준 계산 중';
       hint.classList.add('is-on');
-    } else if (state.cardMissed && state.cardTier === '0') {
+    } else if (overrideInUse() && (state.override.d300 !== null || state.override.d700 !== null || state.override.cardFee !== null)) {
       hint.textContent = '';
+      hint.classList.remove('is-on');
+    } else if (!hasCardData) {
+      hint.textContent = '제휴카드 할인 미반영';
       hint.classList.remove('is-on');
     } else {
       hint.textContent = '';
@@ -472,11 +571,12 @@
   }
 
   function renderBanner(base, overrideOn) {
+    // 미검증 경고 배너는 개발자 모드(?test=1 / ?admin=1)에서만
     var verifiedCount = state.models.filter(function (m) { return m.verified === true; }).length;
-    var show = base.verified !== true;
+    var show = state.testMode && (base.verified !== true || overrideOn);
     $('unverifiedBanner').hidden = !show;
     if (!show) return;
-    $('unverifiedCount').textContent = '가격 검증 ' + verifiedCount + ' / ' + state.models.length + ' 모델';
+    $('unverifiedCount').textContent = '공식몰 확인 ' + verifiedCount + ' / ' + state.models.length + ' 모델';
     var textEl = $('unverifiedText');
     if (overrideOn) {
       textEl.innerHTML = '지금은 <b>테스트 입력값</b>으로 계산한 샘플 결과입니다. 공식몰에서 확인한 가격이 <code>rental_models.json</code>에 입력되면 정확한 판정이 됩니다.';
@@ -485,7 +585,7 @@
     }
   }
 
-  function renderVerdict(base, res, incomplete, overrideOn) {
+  function renderVerdict(base, res, incomplete, overrideOn, noRental) {
     var card = $('verdictCard');
     card.classList.remove('is-rental', 'is-lump', 'is-neutral');
     var badge = $('verdictBadge');
@@ -497,11 +597,24 @@
     if (incomplete) {
       card.classList.add('is-neutral');
       badge.className = 'verdict-badge is-neutral';
-      badge.textContent = '가격 입력 전';
-      if (kicker) kicker.textContent = '가격을 입력하면 바로 비교해 드려요';
-      line.textContent = '아직 공식몰 가격이 입력되지 않았어요';
-      diff.textContent = "위 '🧪 테스트 입력'에서 임시 가격을 넣어 보거나, rental_models.json(또는 CSV)에 공식몰 확인 가격을 입력하면 바로 판정됩니다.";
+      badge.textContent = '가격 확인 전';
+      if (kicker) kicker.textContent = '공식몰 가격이 확인되면 바로 비교해 드려요';
+      line.textContent = '아직 공식몰 가격이 확인되지 않은 모델이에요';
+      diff.textContent = state.testMode
+        ? "위 '🧪 테스트 입력'에서 임시 가격을 넣어 보거나, rental_models.json(또는 CSV)에 공식몰 확인 가격을 입력하면 바로 판정됩니다."
+        : '공식몰 확인이 끝난 다른 모델을 선택해 주세요.';
       sample.hidden = true;
+      return;
+    }
+
+    if (noRental) {
+      card.classList.add('is-neutral');
+      badge.className = 'verdict-badge is-neutral';
+      badge.textContent = '조건 확인 필요';
+      if (kicker) kicker.textContent = res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ' 조건';
+      line.textContent = '선택한 조건의 렌탈 요금이 없어요';
+      diff.textContent = '이 모델은 ' + res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ' 조건의 렌탈료가 공식몰에 없습니다. 약정기간이나 관리방식을 바꿔 비교해 보세요.';
+      sample.hidden = !overrideOn;
       return;
     }
 
@@ -530,58 +643,74 @@
     }
   }
 
-  function makeCta(item, isPrimary) {
+  function makeCta(item, route, isPrimary, officialUrl) {
     var colorClass = item.key === 'rental' ? 'rental' : 'lump';
     var cls = 'cta ' + (isPrimary ? 'cta-primary ' : 'cta-secondary ') + 'is-' + colorClass;
-    if (!item.usable) cls += ' is-unlinked';
-
     var node;
-    if (item.usable) {
+    if (route === 'linked') {
       node = document.createElement('a');
       node.href = item.href;
       node.target = '_blank';
       node.rel = 'noopener noreferrer sponsored';
+      cls += ' is-ready';
+    } else if (route === 'official') {
+      node = document.createElement('a');
+      node.href = officialUrl;
+      node.target = '_blank';
+      node.rel = 'noopener noreferrer';
+      cls += ' is-official';
     } else {
       node = document.createElement('button');
       node.type = 'button';
+      cls += ' is-pending';
       node.addEventListener('click', function () {
-        showToast('제휴 링크가 아직 입력되지 않았습니다. rental_models.json → links.' + item.linkKey + ' 에 주소를 넣어 주세요.');
+        showToast('이 경로의 제휴 연결을 준비 중이에요. 지금은 공식몰에서 최신 조건을 확인해 주세요.');
       });
     }
     node.className = cls;
 
     var main = el('span', 'cta-main');
-    main.appendChild(el('span', null, item.label));
-    if (item.usable) {
-      main.appendChild(el('span', 'cta-arrow', isPrimary ? '→' : '↗'));
-    } else {
-      main.appendChild(el('span', 'cta-chip', '링크 입력 전'));
-    }
+    var labelText = route === 'official' ? item.officialLabel : item.label;
+    main.appendChild(el('span', 'cta-label', labelText));
+    if (route === 'linked') main.appendChild(el('span', 'cta-arrow', isPrimary ? '→' : '↗'));
+    else if (route === 'official') main.appendChild(el('span', 'cta-arrow', '↗'));
+    else main.appendChild(el('span', 'cta-chip', '준비 중'));
     node.appendChild(main);
-    node.appendChild(el('span', 'cta-sub', item.sub));
+
+    var subText = route === 'linked' ? item.subLinked
+      : route === 'official' ? item.subOfficial
+        : item.subPending;
+    node.appendChild(el('span', 'cta-sub', subText));
     return node;
   }
 
-  function renderCTA(base, res, incomplete) {
+  function renderCTA(base, res, incomplete, noRental) {
     var stack = $('ctaStack');
     stack.textContent = '';
     var links = base.links || {};
+    var officialUrl = parsePriceNote(base.price_note).url;
     var items = [
       {
         key: 'rental', linkKey: 'rental_cpa',
         label: '렌탈 상담·혜택 확인',
-        sub: '제휴(CPA) 링크 · 렌탈 혜택·방문관리 조건 확인',
+        officialLabel: '공식몰에서 렌탈 조건 확인',
+        subLinked: '제휴(CPA) 링크 · 렌탈 혜택·방문관리 조건 확인',
+        subOfficial: '제조사 공식몰 제품 페이지 · 최신 조건·프로모션 확인',
+        subPending: '제휴 상담 연결 준비 중 · 공식몰에서 조건을 확인하세요',
         href: links.rental_cpa, usable: RC.isUsableLink(links.rental_cpa),
       },
       {
         key: 'lump_sum', linkKey: 'lump_sum_coupang',
         label: '일시불 최저가 확인',
-        sub: '쿠팡 파트너스 · 공식몰 최저가 확인',
+        officialLabel: '공식몰에서 구매가 확인',
+        subLinked: '쿠팡 파트너스 · 공식몰 최저가 확인',
+        subOfficial: '제조사 공식몰 제품 페이지 · 구매가는 공식몰 기준',
+        subPending: '최저가 링크 연결 준비 중 · 공식몰 구매가를 확인하세요',
         href: links.lump_sum_coupang, usable: RC.isUsableLink(links.lump_sum_coupang),
       },
     ];
 
-    var primaryKey = (!incomplete && res.diff > 0) ? res.winner : null;
+    var primaryKey = (!incomplete && !noRental && res.diff > 0) ? res.winner : null;
     var ordered = items.slice();
     if (primaryKey) {
       ordered.sort(function (a, b) {
@@ -590,14 +719,22 @@
         return 0;
       });
     }
+    var officialUsed = false;
     ordered.forEach(function (item) {
-      stack.appendChild(makeCta(item, item.key === primaryKey));
+      var route = 'pending';
+      if (item.usable) route = 'linked';
+      else if (officialUrl && !officialUsed) { route = 'official'; officialUsed = true; }
+      stack.appendChild(makeCta(item, route, item.key === primaryKey, officialUrl));
     });
 
     if (incomplete) {
-      var note = el('p', 'field-hint', '가격 입력 전에는 추천 방향을 정할 수 없어 두 버튼 모두 강조하지 않았습니다.');
+      var note = el('p', 'field-hint', '공식몰 가격이 확인된 모델을 선택하면 더 저렴한 쪽을 강조해 드립니다.');
       note.style.margin = '2px 0 0';
       stack.appendChild(note);
+    } else if (noRental) {
+      var note2 = el('p', 'field-hint', '선택한 조건의 렌탈 요금이 없어 추천 방향을 정할 수 없습니다.');
+      note2.style.margin = '2px 0 0';
+      stack.appendChild(note2);
     }
   }
 
@@ -617,12 +754,20 @@
     return row;
   }
 
-  function renderBars(res, incomplete) {
+  function renderBars(res, incomplete, noRental) {
     var wrap = $('bars');
     wrap.textContent = '';
+    if (noRental) {
+      var noR = el('div', 'bars-empty');
+      noR.innerHTML = '선택한 조건(' + res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ')의 렌탈 요금이 없어 막대를 표시할 수 없어요.<br>약정기간이나 관리방식을 바꿔 보세요.';
+      wrap.appendChild(noR);
+      return;
+    }
     if (incomplete) {
       var empty = el('div', 'bars-empty');
-      empty.innerHTML = '가격 입력 전이라 막대를 표시할 수 없어요.<br>위 <b>🧪 테스트 입력</b>에 임시 가격을 넣어 보세요.';
+      empty.innerHTML = state.testMode
+        ? '가격 입력 전이라 막대를 표시할 수 없어요.<br>위 <b>🧪 테스트 입력</b>에 임시 가격을 넣어 보세요.'
+        : '공식몰 가격이 확인된 모델을 선택하면 비교 막대가 표시됩니다.';
       wrap.appendChild(empty);
       return;
     }
@@ -658,7 +803,7 @@
     }
   }
 
-  function renderDetailTable(res) {
+  function renderDetailTable(res, noRental) {
     var table = $('detailTable');
     table.textContent = '';
     var thead = document.createElement('thead');
@@ -690,6 +835,12 @@
     row('일시불', '필터 유지비 (연 ' + RC.formatWon(res.annualFilterCost) + ' × ' + res.years + '년)', '+' + RC.formatWon(res.annualFilterCost * res.years));
     row('일시불', '총액', RC.formatWon(res.totalLumpSum), 'is-total');
 
+    if (noRental) {
+      row('렌탈', res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ' 요금 없음 (공식몰 미운영)', '—');
+      table.appendChild(tbody);
+      return;
+    }
+
     row('렌탈', '월 렌탈료 (' + RC.formatWon(res.monthlyFee) + ' × ' + res.months + '개월)', RC.formatWon(res.monthlyFee * res.months));
     if (res.cardTier !== '0') {
       row('렌탈', '제휴카드 할인 (' + RC.formatWon(res.monthlyDiscount) + ' × ' + res.months + '개월)', '−' + RC.formatWon(res.monthlyDiscount * res.months), null, 'neg');
@@ -711,12 +862,17 @@
     table.appendChild(tbody);
   }
 
-  function renderBreakEven(res, incomplete) {
+  function renderBreakEven(res, incomplete, noRental) {
     var value = $('beValue');
     var note = $('beNote');
     if (incomplete) {
       value.textContent = '—';
       note.textContent = '가격을 입력하면 손익분기점이 자동으로 계산됩니다.';
+      return;
+    }
+    if (noRental) {
+      value.textContent = '—';
+      note.textContent = '선택한 조건의 렌탈 요금이 없어 손익분기점을 계산할 수 없어요.';
       return;
     }
     if (res.breakEvenMonths === null) {
@@ -740,7 +896,7 @@
     return '오히려 ' + RC.formatWon(-saving) + ' 더 비쌈';
   }
 
-  function renderWaterLine(res, incomplete) {
+  function renderWaterLine(res, incomplete, noRental) {
     var box = $('waterLine');
     if (res.waterMonthly <= 0) {
       box.hidden = true;
@@ -753,7 +909,7 @@
     head.appendChild(el('b', null, '생수 참고선'));
     head.appendChild(document.createTextNode(' · 월 ' + RC.formatWon(res.waterMonthly) + ' × ' + res.months + '개월 = ' + RC.formatWon(res.waterTotal)));
     box.appendChild(head);
-    if (!incomplete) {
+    if (!incomplete && !noRental) {
       var detail = el('div');
       detail.appendChild(document.createTextNode('생수 대비 — 일시불: ' + savingText(res.lumpSumSavingVsWater)));
       detail.appendChild(el('span', 'water-sep', '|'));
@@ -762,7 +918,7 @@
     }
   }
 
-  function renderCardMatrix(model, res, incomplete) {
+  function renderCardMatrix(model, res, incomplete, noRental) {
     var table = $('cardMatrixTable');
     table.textContent = '';
     var matrix = RC.calcCardMatrix(model, {
@@ -772,6 +928,7 @@
       cashGift: state.cashGift,
       waterMonthly: 0,
     });
+    var blank = incomplete || noRental;
 
     var thead = document.createElement('thead');
     var htr = document.createElement('tr');
@@ -791,9 +948,9 @@
       if (entry.tierKey === activeTier) tr.className = 'is-active';
       tr.appendChild(el('td', null, compactTierLabel[entry.tierKey] || entry.tierLabel));
       tr.appendChild(el('td', 'num', RC.formatWon(entry.monthlyDiscount)));
-      tr.appendChild(el('td', 'num', incomplete ? '—' : RC.formatWon(entry.totalRentalWithCard)));
+      tr.appendChild(el('td', 'num', blank ? '—' : RC.formatWon(entry.totalRentalWithCard)));
       var deltaCell;
-      if (incomplete) {
+      if (blank) {
         deltaCell = el('td', 'num muted', '—');
       } else if (entry.deltaVsLumpSum > 0) {
         deltaCell = el('td', 'num bad', '일시불 ' + RC.formatWonShort(entry.deltaVsLumpSum) + ' 저렴');
@@ -809,8 +966,10 @@
 
     var note = $('cardMatrixNote');
     var tier0 = matrix[0];
-    if (incomplete) {
-      note.textContent = '가격 입력 후 각 실적별 차이가 표시됩니다.';
+    if (noRental) {
+      note.textContent = '선택한 조건의 렌탈 요금이 없어 실적별 비교를 표시할 수 없어요. 약정기간·관리방식을 바꿔 보세요.';
+    } else if (incomplete) {
+      note.textContent = '공식몰 가격이 확인되면 각 실적별 차이가 표시됩니다.';
     } else if (res.cardTier !== '0') {
       var lossIfMissed = res.totalRentalWithCard - tier0.totalRentalWithCard;
       note.textContent = RC.CARD_TIER_SHORT[res.cardTier] + ' 기준입니다(연회비 ' + RC.formatWon(res.annualFeeTotal) + ' 포함). 실적을 못 채우면 렌탈 총액이 ' + RC.formatWon(lossIfMissed) + ' 늘어납니다.';
@@ -818,7 +977,7 @@
       var chosen = matrix.filter(function (e) { return e.tierKey === state.cardTier; })[0];
       note.textContent = "'실적 미달' 스위치가 켜져 있어 0원 기준으로 계산 중입니다. 실적(" + RC.CARD_TIER_SHORT[state.cardTier] + ")을 채우면 렌탈 총액이 " + RC.formatWon(chosen.totalRentalWithCard) + ' 가 됩니다.';
     } else {
-      note.textContent = '현재 카드 미사용·실적 미달(0원) 기준입니다. 카드를 쓰려면 위 표에서 실적별 총액을 먼저 비교해 보세요.';
+      note.textContent = '현재 카드 미사용·실적 미달(0원) 기준입니다. 제휴카드 할인을 받으려면 전월 실적별 총액을 위 표에서 비교해 보세요.';
     }
   }
 
@@ -829,7 +988,7 @@
     return li;
   }
 
-  function renderWarnings(base, res, model, incomplete, overrideOn) {
+  function renderWarnings(base, res, model, incomplete, overrideOn, noRental) {
     var list = $('warnList');
     list.textContent = '';
 
@@ -867,15 +1026,22 @@
     if (overrideOn) {
       list.appendChild(warnItem(
         '샘플 계산 (테스트 입력값)',
-        '지금 금액은 화면에서 직접 입력한 임시 가격으로 계산한 결과입니다. 실제 계약 전 반드시 공식몰·상담에서 가격을 확인하고, rental_models.json에 반영해 주세요. (입력값은 저장·전송되지 않습니다.)'
+        '지금 금액은 화면에서 직접 입력한 임시 가격으로 계산한 결과입니다. 실제 계약 전 반드시 공식몰·상담에서 가격을 확인하세요. (입력값은 저장·전송되지 않습니다.)'
       ));
     } else if (base.verified !== true) {
       list.appendChild(warnItem(
-        '공식몰 가격 검증 전',
-        '이 모델은 아직 공식몰에서 확인한 가격이 rental_models.json에 입력되지 않았습니다(0원). 테스트 입력으로 미리 계산해 보거나, CSV에 실제 가격을 채워 반영해 주세요.'
+        '공식몰 가격 확인 전',
+        state.testMode
+          ? '이 모델은 아직 공식몰에서 확인한 가격이 rental_models.json에 입력되지 않았습니다(0원). 테스트 입력으로 미리 계산해 보거나, CSV에 실제 가격을 채워 반영해 주세요.'
+          : '이 모델은 아직 공식몰 가격이 확인되지 않았어요. 공식몰 확인이 끝난 다른 모델을 선택해 주세요.'
       ));
     }
-    if (!incomplete) {
+    if (noRental) {
+      list.appendChild(warnItem(
+        '선택한 조건의 렌탈 요금 없음',
+        '이 모델은 ' + res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ' 조건을 운영하지 않거나 공식몰에 요금이 없습니다. 약정기간·관리방식을 바꿔 다시 확인하세요.'
+      ));
+    } else if (!incomplete) {
       var zeros = [];
       if (res.lumpSumPrice === 0) zeros.push('일시불 구매가');
       if (res.monthlyFee === 0) zeros.push(res.years + '년 ' + RC.MANAGE_LABEL[res.manageType] + ' 월 렌탈료');
@@ -906,11 +1072,62 @@
     ));
   }
 
+  function renderSource(base) {
+    var parsed = parsePriceNote(base.price_note);
+    var updated = state.data && state.data.updated_at ? String(state.data.updated_at).replace(/-/g, '.') : '';
+    $('sourceMeta').textContent = (updated ? '가격 확인일 ' + updated + ' · ' : '') +
+      '제조사 공식몰·고객센터 공개 가격 기준 · 프로모션·설치 조건에 따라 달라질 수 있습니다';
+
+    var cur = $('sourceCurrent');
+    cur.textContent = '';
+    if (base.verified === true) {
+      var head = el('div', 'source-current-head');
+      head.appendChild(el('span', 'source-badge', '현재 모델'));
+      head.appendChild(el('span', 'source-model', base.model_name));
+      cur.appendChild(head);
+      if (parsed.url) {
+        var link = document.createElement('a');
+        link.className = 'source-link';
+        link.href = parsed.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.appendChild(el('span', 'source-link-label', base.brand + ' 공식몰에서 확인'));
+        link.appendChild(el('span', 'source-arrow', '↗'));
+        link.appendChild(el('span', 'source-host', parsed.url.replace(/^https?:\/\//, '').split('/')[0]));
+        cur.appendChild(link);
+      } else {
+        cur.appendChild(el('p', 'source-none', '공식몰 출처 URL이 확인되지 않았습니다.'));
+      }
+      if (parsed.detail) cur.appendChild(el('p', 'source-note', parsed.detail));
+    } else {
+      cur.appendChild(el('p', 'source-none', '이 모델은 공식몰 가격·출처가 아직 확인되지 않았습니다.'));
+    }
+
+    var verifiedModels = state.models.filter(function (m) { return m.verified === true; });
+    var list = $('sourceList');
+    list.textContent = '';
+    verifiedModels.forEach(function (m) {
+      var p = parsePriceNote(m.price_note);
+      var li = el('li');
+      li.appendChild(el('span', 'source-list-name', m.brand + ' · ' + m.model_name));
+      if (p.url) {
+        var a = document.createElement('a');
+        a.href = p.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = '공식몰 ↗';
+        li.appendChild(a);
+      }
+      list.appendChild(li);
+    });
+    $('sourceAllCount').textContent = '(' + verifiedModels.length + '개)';
+  }
+
   function renderFooter(base) {
     var verifiedCount = state.models.filter(function (m) { return m.verified === true; }).length;
     var sv = state.data && state.data.schema_version ? state.data.schema_version : '1.0';
-    $('footerMeta').textContent = '데이터 schema v' + sv + ' · 모델 ' + state.models.length + '개 · 가격 검증 ' + verifiedCount + '/' + state.models.length +
-      ' · 현재 모델 ' + base.id;
+    $('footerMeta').textContent = '데이터 schema v' + sv + ' · 모델 ' + state.models.length + '개 · 공식몰 확인 ' + verifiedCount + '/' + state.models.length +
+      ' · 현재 모델 ' + base.id + (state.showAll ? ' · 전체 노출(?all=1)' : '') + (state.testMode ? ' · 테스트 모드' : '');
   }
 
   document.addEventListener('DOMContentLoaded', init);
